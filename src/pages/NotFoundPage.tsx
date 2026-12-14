@@ -12,11 +12,11 @@ export function NotFoundPage() {
         The page you’re looking for doesn’t exist. Head back to explore Alwar’s
         upcoming nights and live events.
       </p>
-      <div className="mt-6 flex gap-3">
-        <Button asChild>
+      <div className="mt-6 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+        <Button className="w-full sm:w-auto" asChild>
           <Link to="/">Back to Home</Link>
         </Button>
-        <Button variant="outline" asChild>
+        <Button variant="outline" className="w-full sm:w-auto" asChild>
           <Link to="/events">Discover Events</Link>
         </Button>
       </div>

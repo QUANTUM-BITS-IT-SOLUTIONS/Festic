@@ -53,7 +53,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
             }}
             aria-label={saved ? 'Remove from saved events' : 'Save event'}
             className={cn(
-              'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all',
+              'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all sm:h-9 sm:w-9',
               saved
                 ? 'border-[#FF4FA3]/60 bg-[#FF4FA3]/25 text-[#FF4FA3]'
                 : 'border-white/15 bg-[#080812]/65 text-white/80 hover:border-white/35 hover:text-white',
@@ -100,12 +100,12 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <span className="truncate">{event.venue}</span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5 mt-4">
-          <div className="space-y-0.5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+          <div className="min-w-0 space-y-0.5">
             <p className="text-[11px] uppercase tracking-wider text-[#A5A3B5]">
               Tickets
             </p>
-            <p className="font-display text-sm font-bold leading-tight text-white">
+            <p className="truncate font-display text-sm font-bold leading-tight text-white">
               {event.ticketPrice !== null
                 ? formatINR(event.ticketPrice)
                 : event.priceSummaryLabel}
@@ -114,7 +114,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
           <Link
             to={`/events/${event.slug}`}
-            className="inline-flex h-9 items-center justify-center rounded-xl bg-white/[0.07] px-4 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-[#7546FF] hover:to-[#FF4FA3]"
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl bg-white/[0.07] px-4 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-[#7546FF] hover:to-[#FF4FA3] sm:h-9"
           >
             View Details
           </Link>

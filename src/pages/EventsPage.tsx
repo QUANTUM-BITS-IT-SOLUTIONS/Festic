@@ -85,8 +85,8 @@ export function EventsPage() {
     dateWindow !== 'all'
 
   return (
-    <div className="container py-10 sm:py-14">
-      <div className="mb-8 space-y-3">
+    <div className="container py-6 sm:py-14">
+      <div className="mb-6 space-y-2.5 sm:mb-8 sm:space-y-3">
         <Badge variant="pink">Event Discovery</Badge>
         <h1 className="font-display text-3xl font-extrabold text-white sm:text-5xl">
           Discover Events
@@ -97,9 +97,9 @@ export function EventsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="mb-8 space-y-4 rounded-2xl border border-white/10 bg-[#101020]/90 p-4 sm:p-5">
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="relative">
+      <div className="mb-6 space-y-3.5 rounded-2xl border border-white/10 bg-[#101020]/90 p-3.5 sm:mb-8 sm:space-y-4 sm:p-5">
+        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
+          <div className="relative col-span-2 md:col-span-1">
             <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#A5A3B5]" />
             <input
               type="text"
@@ -109,7 +109,7 @@ export function EventsPage() {
                 syncParams({ q: e.target.value })
               }}
               placeholder="Search event, venue, or organiser..."
-              className="h-11 w-full rounded-xl border border-white/12 bg-[#080812] pl-10 pr-4 text-sm text-white placeholder:text-[#A5A3B5]/65 focus:border-[#7546FF] focus:outline-none"
+              className="h-11 min-h-[44px] w-full rounded-xl border border-white/12 bg-[#080812] pl-10 pr-4 text-base text-white placeholder:text-[#A5A3B5]/65 focus:border-[#7546FF] focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -158,7 +158,7 @@ export function EventsPage() {
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="-mx-3.5 flex items-center gap-2 overflow-x-auto px-3.5 pt-1 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           <button
             type="button"
             onClick={() => {
@@ -166,7 +166,7 @@ export function EventsPage() {
               syncParams({ category: 'all' })
             }}
             className={cn(
-              'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
+              'min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
               category === 'all'
                 ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white'
                 : 'border-white/10 bg-[#080812] text-[#A5A3B5] hover:text-white',
@@ -183,7 +183,7 @@ export function EventsPage() {
                 syncParams({ category: cat.name })
               }}
               className={cn(
-                'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
+                'min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
                 category === cat.name
                   ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white'
                   : 'border-white/10 bg-[#080812] text-[#A5A3B5] hover:text-white',

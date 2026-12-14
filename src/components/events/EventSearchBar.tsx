@@ -53,17 +53,22 @@ export function EventSearchBar({ className, compact = false }: EventSearchBarPro
           'grid gap-2',
           compact
             ? 'grid-cols-1 md:grid-cols-[1.4fr_1fr_auto]'
-            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.6fr_0.95fr_1fr_0.95fr_auto]',
+            : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_0.95fr_1fr_0.95fr_auto]',
         )}
       >
-        <div className="relative flex items-center">
+        <div
+          className={cn(
+            'relative flex items-center',
+            !compact && 'col-span-2 sm:col-span-3 lg:col-span-1',
+          )}
+        >
           <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#A5A3B5]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search events, venues, or organisers in Alwar..."
-            className="h-12 w-full rounded-xl border border-white/10 bg-[#080812]/80 pl-10 pr-4 text-sm text-white placeholder:text-[#A5A3B5]/70 focus:border-[#7546FF] focus:outline-none"
+            placeholder="Search events, venues, or organisers..."
+            className="h-11 min-h-[44px] w-full rounded-xl border border-white/10 bg-[#080812]/80 pl-10 pr-4 text-base text-white placeholder:text-[#A5A3B5]/70 focus:border-[#7546FF] focus:outline-none sm:h-12 sm:text-sm"
           />
         </div>
 
@@ -104,7 +109,7 @@ export function EventSearchBar({ className, compact = false }: EventSearchBarPro
             </Select>
 
             <Select value={dateWindow} onValueChange={setDateWindow}>
-              <SelectTrigger className="h-12 border-white/10 bg-[#080812]/80">
+              <SelectTrigger className="col-span-2 h-11 sm:col-span-1 sm:h-12 border-white/10 bg-[#080812]/80">
                 <div className="flex items-center gap-2 truncate">
                   <Calendar className="h-4 w-4 shrink-0 text-[#A5A3B5]" />
                   <SelectValue placeholder="When" />
@@ -119,7 +124,14 @@ export function EventSearchBar({ className, compact = false }: EventSearchBarPro
           </>
         )}
 
-        <Button type="submit" size="lg" className="h-12 px-7">
+        <Button
+          type="submit"
+          size="lg"
+          className={cn(
+            'h-11 w-full px-6 sm:h-12 lg:w-auto',
+            !compact && 'col-span-2 sm:col-span-3 lg:col-span-1',
+          )}
+        >
           Explore Events
         </Button>
       </div>

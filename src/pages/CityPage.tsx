@@ -55,22 +55,22 @@ export function CityPage() {
   }
 
   return (
-    <div className="pb-20">
-      <section className="relative overflow-hidden border-b border-white/10 py-14 sm:py-16">
+    <div className="pb-12 sm:pb-20">
+      <section className="relative overflow-hidden border-b border-white/10 py-8 sm:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#7546FF]/20 blur-[120px]"
         />
-        <div className="container relative space-y-6">
-          <div className="max-w-3xl space-y-3">
+        <div className="container relative space-y-4 sm:space-y-6">
+          <div className="max-w-3xl space-y-2.5 sm:space-y-3">
             <Badge variant="pink">
               <Compass className="h-3.5 w-3.5" />
               {cityInfo.name}, {cityInfo.state}
             </Badge>
-            <h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+            <h1 className="font-display text-3xl font-extrabold text-white sm:text-5xl">
               Events in {cityInfo.name}
             </h1>
-            <p className="text-base text-[#A5A3B5]">{cityInfo.tagline}</p>
+            <p className="text-sm text-[#A5A3B5] sm:text-base">{cityInfo.tagline}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -90,14 +90,14 @@ export function CityPage() {
         </div>
       </section>
 
-      <section className="container pt-10">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
+      <section className="container pt-6 sm:pt-10">
+        <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
               className={cn(
-                'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
+                'min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
                 selectedCategory === 'all'
                   ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white'
                   : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:text-white',
@@ -111,7 +111,7 @@ export function CityPage() {
                 type="button"
                 onClick={() => setSelectedCategory(cat.name)}
                 className={cn(
-                  'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
+                  'min-h-[38px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
                   selectedCategory === cat.name
                     ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white'
                     : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:text-white',

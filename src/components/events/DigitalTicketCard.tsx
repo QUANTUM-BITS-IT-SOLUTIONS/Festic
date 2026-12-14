@@ -29,14 +29,14 @@ export function DigitalTicketCard({
         </span>
       </div>
 
-      <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="grid gap-5 p-4 sm:gap-6 sm:p-6 md:grid-cols-[1fr_auto] md:items-center">
         {/* Left Details */}
         <div className="space-y-4">
-          <div className="flex items-start gap-4">
+          <div className="flex items-start gap-3.5 sm:gap-4">
             <img
               src={booking.eventPoster}
               alt={booking.eventName}
-              className="h-24 w-18 shrink-0 rounded-xl border border-white/15 object-cover"
+              className="h-24 w-[72px] shrink-0 rounded-xl border border-white/15 object-cover"
             />
             <div className="min-w-0">
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
@@ -85,7 +85,7 @@ export function DigitalTicketCard({
                 <button
                   type="button"
                   onClick={() => onRemove(booking.id)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-2.5 py-1 text-xs text-rose-300 transition-colors hover:bg-rose-500/20"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-1.5 text-xs text-rose-300 transition-colors hover:bg-rose-500/20"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Remove Pass

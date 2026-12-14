@@ -101,9 +101,9 @@ export function HomePage() {
   }, [featuredConfirmed, previewTierIdx, selectedPreviewTier])
 
   return (
-    <div className="pb-16">
+    <div className="pb-10 sm:pb-16">
       {/* 2. CINEMATIC HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-white/10 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <section className="relative overflow-hidden border-b border-white/10 pt-6 pb-10 sm:pt-14 sm:pb-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 ambient-grid opacity-55"
@@ -118,42 +118,42 @@ export function HomePage() {
         />
 
         <div className="container relative">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="space-y-6"
+              className="space-y-5 sm:space-y-6"
             >
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#7546FF]/35 bg-[#101020]/90 px-3.5 py-1.5 text-xs font-medium text-[#E0D3FF]">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#7546FF]/35 bg-[#101020]/90 px-3 py-1.5 text-[11px] font-medium text-[#E0D3FF] sm:px-3.5 sm:text-xs">
                 <span className="h-2 w-2 rounded-full bg-[#FF4FA3] animate-pulse" />
                 <span>Now Live in Alwar, Rajasthan</span>
-                <span className="text-white/30">•</span>
-                <span className="text-[#FF9ECE]">Official Ticketing Partner</span>
+                <span className="hidden text-white/30 sm:inline">•</span>
+                <span className="hidden text-[#FF9ECE] sm:inline">Official Ticketing Partner</span>
               </div>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.16] tracking-normal text-white sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="font-display text-[2.25rem] font-extrabold leading-[1.12] tracking-normal text-white sm:text-5xl lg:text-[3.5rem]">
                 Your City. <br />
                 Your Events. <br />
                 <span className="text-neon-gradient">Your Festic.</span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[#A5A3B5] sm:text-lg">
+              <p className="max-w-xl text-sm leading-relaxed text-[#A5A3B5] sm:text-lg">
                 Discover live celebrations, DJ nights, concerts, and New Year
                 parties in Alwar—starting with The Filmy Club Bollywood New Year
                 Party at Hotel Saroop Vilas.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <Button size="lg" asChild>
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                <Button size="lg" className="w-full sm:w-auto" asChild>
                   <Link to="/events">
                     Discover Events
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 {featuredConfirmed && (
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                     <Link to={`/events/${featuredConfirmed.slug}`}>
                       The Filmy Club NYE
                     </Link>
@@ -163,28 +163,28 @@ export function HomePage() {
 
               {/* Real Event Metadata Highlights */}
               {featuredConfirmed && (
-                <div className="grid max-w-lg grid-cols-3 gap-5 border-t border-white/10 pt-6">
-                  <div className="space-y-1">
-                    <p className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                <div className="grid max-w-lg grid-cols-3 gap-2.5 border-t border-white/10 pt-5 sm:gap-5 sm:pt-6">
+                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
+                    <p className="font-display text-sm font-bold leading-snug text-white sm:text-xl">
                       31 Dec 2026
                     </p>
-                    <p className="text-xs leading-normal text-[#A5A3B5]">
+                    <p className="text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
                       7:00 PM onwards
                     </p>
                   </div>
-                  <div className="space-y-1">
-                    <p className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
+                    <p className="font-display text-sm font-bold leading-snug text-white sm:text-xl">
                       Alwar
                     </p>
-                    <p className="text-xs leading-normal text-[#A5A3B5]">
+                    <p className="truncate text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
                       Hotel Saroop Vilas
                     </p>
                   </div>
-                  <div className="space-y-1">
-                    <p className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
+                    <p className="truncate font-display text-sm font-bold leading-snug text-white sm:text-xl">
                       Nareva Events
                     </p>
-                    <p className="text-xs leading-normal text-[#A5A3B5]">
+                    <p className="text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
                       Confirmed listing
                     </p>
                   </div>
@@ -253,7 +253,7 @@ export function HomePage() {
           </div>
 
           {/* 3. EVENT SEARCH INTERFACE */}
-          <div className="mt-10 sm:mt-14">
+          <div className="mt-8 sm:mt-14">
             <EventSearchBar />
           </div>
         </div>
@@ -261,17 +261,17 @@ export function HomePage() {
 
       {/* 4. FEATURED EVENT SECTION (THE FILMY CLUB NYE) */}
       {featuredConfirmed && (
-        <section className="container py-16 sm:py-20">
+        <section className="container py-10 sm:py-20">
           <SectionHeader
             eyebrow="Confirmed Alwar Event"
             title="The Filmy Club — Bollywood New Year Party"
             description="Presented by Nareva Events & Co. (PR managed by Soundwave Entertainment) with Festic as official ticketing partner."
             actionLabel="Full Event Page"
             actionTo={`/events/${featuredConfirmed.slug}`}
-            className="mb-8"
+            className="mb-6 sm:mb-8"
           />
 
-          <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-[#131328] via-[#101020] to-[#1A102B] p-6 sm:p-8 lg:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#131328] via-[#101020] to-[#1A102B] p-4 sm:rounded-3xl sm:p-8 lg:p-10">
             <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[#FF4FA3]/15 blur-[110px]" />
             <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
               <div className="grid gap-3">
@@ -356,20 +356,20 @@ export function HomePage() {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Button size="lg" asChild>
+                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                  <Button size="lg" className="w-full sm:w-auto" asChild>
                     <Link to={`/booking/${featuredConfirmed.id}`}>
                       Demo Pass Preview
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button size="lg" variant="outline" asChild>
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                     <Link to={`/events/${featuredConfirmed.slug}`}>
                       View Posters &amp; Details
                     </Link>
                   </Button>
                   {featuredConfirmed.contactNumbers?.[0] && (
-                    <Button size="lg" variant="ghost" asChild>
+                    <Button size="lg" variant="ghost" className="w-full sm:w-auto" asChild>
                       <a href={`tel:${featuredConfirmed.contactNumbers[0]}`}>
                         <Phone className="h-4 w-4 text-[#FF4FA3]" />
                         {featuredConfirmed.contactNumbers.join(' / ')}
@@ -384,25 +384,25 @@ export function HomePage() {
       )}
 
       {/* 5. UPCOMING EVENTS */}
-      <section className="container py-12 sm:py-16">
+      <section className="container py-10 sm:py-16">
         <SectionHeader
           eyebrow="Live Listings"
           title="Upcoming Events"
           description="Confirmed events currently listed on Festic."
           actionLabel="Explore All Events"
           actionTo="/events"
-          className="mb-6"
+          className="mb-5 sm:mb-6"
         />
 
         {/* Interactive Tabs */}
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:mb-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {UPCOMING_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
               className={cn(
-                'rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
+                'min-h-[40px] shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
                 activeTab === tab
                   ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white shadow-[0_6px_22px_-6px_rgba(117,70,255,0.6)]'
                   : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:border-white/25 hover:text-white',
@@ -436,17 +436,17 @@ export function HomePage() {
       </section>
 
       {/* 6. EXPLORE BY CATEGORY */}
-      <section className="container py-14 sm:py-20">
+      <section className="container py-10 sm:py-20">
         <SectionHeader
           eyebrow="Browse Categories"
           title="Explore by Category"
           description="Jump into the category you want or host an event in your genre."
           actionLabel="All Categories"
           actionTo="/categories"
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {CATEGORIES.map((cat) => {
             const Icon = CATEGORY_ICON_MAP[cat.iconName]
             const count = EVENTS.filter((e) => e.category === cat.name).length
@@ -454,7 +454,7 @@ export function HomePage() {
               <Link
                 key={cat.slug}
                 to={`/events?category=${encodeURIComponent(cat.name)}`}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#101020]/90 p-6 glass-panel-hover"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#101020]/90 p-5 sm:p-6 glass-panel-hover"
               >
                 <div
                   className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg"
@@ -486,7 +486,7 @@ export function HomePage() {
       </section>
 
       {/* 7. POPULAR IN ALWAR */}
-      <section className="border-y border-white/10 bg-[#0B0B17]/85 py-16 sm:py-20">
+      <section className="border-y border-white/10 bg-[#0B0B17]/85 py-10 sm:py-20">
         <div className="container">
           <SectionHeader
             eyebrow="Home City"
@@ -494,7 +494,7 @@ export function HomePage() {
             description="Confirmed live celebrations and ticket counters across Alwar, Rajasthan."
             actionLabel="Open Alwar City Page"
             actionTo="/city/alwar"
-            className="mb-8"
+            className="mb-6 sm:mb-8"
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -506,16 +506,16 @@ export function HomePage() {
       </section>
 
       {/* 8. HOW FESTIC WORKS */}
-      <section className="container py-16 sm:py-20">
+      <section className="container py-10 sm:py-20">
         <SectionHeader
           eyebrow="Simple Experience"
           title="How Festic Works"
           description="Built for fast local event discovery and effortless pass previews."
           align="center"
-          className="mb-12"
+          className="mb-8 sm:mb-12"
         />
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {[
             {
               step: '01',
@@ -563,12 +563,12 @@ export function HomePage() {
       </section>
 
       {/* 9. ORGANISER PROMOTION SECTION */}
-      <section className="container py-8 sm:py-12">
-        <div className="relative overflow-hidden rounded-3xl border border-[#7546FF]/35 bg-gradient-to-r from-[#171232] via-[#121024] to-[#23102A] p-7 sm:p-10 lg:p-12">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="container py-6 sm:py-12">
+        <div className="relative overflow-hidden rounded-2xl border border-[#7546FF]/35 bg-gradient-to-r from-[#171232] via-[#121024] to-[#23102A] p-5 sm:rounded-3xl sm:p-10 lg:p-12">
+          <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
             <div className="space-y-4">
               <Badge variant="pink">For Venues, Clubs &amp; Promoters</Badge>
-              <h2 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-4xl">
+              <h2 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-4xl">
                 Host &amp; List Your Event in Alwar with Festic
               </h2>
               <p className="max-w-xl text-sm leading-relaxed text-[#C9C6D8] sm:text-base">
@@ -576,8 +576,8 @@ export function HomePage() {
                 concert? Showcase your posters, venue details, and pass tiers on
                 Festic.
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Button size="lg" asChild>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Button size="lg" className="w-full sm:w-auto" asChild>
                   <Link to="/sell-tickets">
                     Partner with Festic
                     <ArrowRight className="h-4 w-4" />
@@ -632,13 +632,13 @@ export function HomePage() {
 
       {/* 10. DIGITAL TICKET PREVIEW */}
       {featuredConfirmed && sampleTicketPreview && (
-        <section className="container py-16 sm:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="space-y-5">
+        <section className="container py-10 sm:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+            <div className="space-y-4 sm:space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF4FA3]">
                 Interactive Pass Preview
               </p>
-              <h2 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-4xl">
+              <h2 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-4xl">
                 Digital Ticket Preview
               </h2>
               <p className="text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
@@ -647,14 +647,14 @@ export function HomePage() {
                 Switch pass options below to update the preview QR.
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {featuredConfirmed.ticketCategories.map((tier, idx) => (
                   <button
                     key={tier.id}
                     type="button"
                     onClick={() => setPreviewTierIdx(idx)}
                     className={cn(
-                      'rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all',
+                      'min-h-[40px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all',
                       previewTierIdx === idx
                         ? 'border-[#FF4FA3]/70 bg-[#FF4FA3]/15 text-white'
                         : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:text-white',
@@ -666,7 +666,7 @@ export function HomePage() {
               </div>
 
               <div className="pt-1">
-                <Button variant="outline" asChild>
+                <Button variant="outline" className="w-full sm:w-auto" asChild>
                   <Link to="/my-tickets">Open My Tickets</Link>
                 </Button>
               </div>
@@ -678,17 +678,17 @@ export function HomePage() {
       )}
 
       {/* 11. FINAL CTA */}
-      <section className="container pt-4 pb-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#101020] px-6 py-14 text-center sm:px-12">
+      <section className="container pt-2 pb-4 sm:pt-4 sm:pb-8">
+        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#101020] px-5 py-10 text-center sm:rounded-3xl sm:px-12 sm:py-14">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(117,70,255,0.28),transparent_68%)]"
           />
-          <div className="relative mx-auto max-w-2xl space-y-5">
+          <div className="relative mx-auto max-w-2xl space-y-4 sm:space-y-5">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF4FA3]">
               Your City. Your Events. Your Festic.
             </p>
-            <h2 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-5xl">
+            <h2 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-5xl">
               Celebrate New Year’s Eve in Alwar
             </h2>
             <p className="text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
@@ -696,14 +696,14 @@ export function HomePage() {
               Hotel Saroop Vilas, or partner with Festic to list your upcoming
               event.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-              <Button size="lg" asChild>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
+              <Button size="lg" className="w-full sm:w-auto" asChild>
                 <Link to="/events">
                   Browse Events
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                 <Link to="/sell-tickets">Host an Event</Link>
               </Button>
             </div>

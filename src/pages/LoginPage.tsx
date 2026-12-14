@@ -39,8 +39,8 @@ export function LoginPage() {
   }
 
   return (
-    <div className="container flex min-h-[78vh] items-center justify-center py-12">
-      <div className="w-full max-w-md space-y-6 rounded-3xl border border-white/12 bg-[#101020]/90 p-7 sm:p-8 shadow-2xl">
+    <div className="container flex min-h-[70vh] items-center justify-center py-6 sm:min-h-[78vh] sm:py-12">
+      <div className="w-full max-w-md space-y-5 rounded-2xl border border-white/12 bg-[#101020]/90 p-5 shadow-2xl sm:space-y-6 sm:rounded-3xl sm:p-8">
         <div className="space-y-3 text-center">
           <div className="flex justify-center">
             <BrandLogo variant="mark" height={44} />

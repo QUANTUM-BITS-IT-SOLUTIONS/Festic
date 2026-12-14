@@ -73,8 +73,8 @@ export function ProfilePage() {
   }
 
   return (
-    <div className="container max-w-4xl py-10 sm:py-14 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/12 bg-gradient-to-r from-[#14142B] via-[#101020] to-[#1E1028] p-6 sm:p-8">
+    <div className="container max-w-4xl space-y-6 py-6 sm:space-y-8 sm:py-14">
+      <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-gradient-to-r from-[#14142B] via-[#101020] to-[#1E1028] p-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:rounded-3xl sm:p-8">
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7546FF] to-[#FF4FA3] font-display text-2xl font-extrabold text-white shadow-neon-purple">
             {demoUser.avatarInitials}
@@ -97,6 +97,7 @@ export function ProfilePage() {
         <Button
           variant="destructive"
           size="sm"
+          className="w-full sm:w-auto"
           onClick={() => {
             logoutDemo()
             navigate('/')
@@ -150,7 +151,7 @@ export function ProfilePage() {
       {/* Edit Form */}
       <form
         onSubmit={handleSave}
-        className="rounded-3xl border border-white/10 bg-[#101020]/90 p-6 sm:p-8 space-y-5"
+        className="space-y-5 rounded-2xl border border-white/10 bg-[#101020]/90 p-5 sm:rounded-3xl sm:p-8"
       >
         <h2 className="font-display text-xl font-bold text-white">
           Edit Demo Profile Details
@@ -190,8 +191,8 @@ export function ProfilePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button type="submit">Save Changes</Button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button type="submit" className="w-full sm:w-auto">Save Changes</Button>
           {savedNotice && (
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
               <Check className="h-4 w-4" />

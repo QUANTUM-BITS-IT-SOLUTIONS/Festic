@@ -138,8 +138,8 @@ export function BookingPage() {
 
         <DigitalTicketCard booking={createdDemoPass} />
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button size="lg" asChild>
+        <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+          <Button size="lg" className="w-full sm:w-auto" asChild>
             <Link to="/my-tickets">
               <QrCode className="h-4 w-4" />
               View in My Tickets
@@ -148,11 +148,12 @@ export function BookingPage() {
           <Button
             size="lg"
             variant="outline"
+            className="w-full sm:w-auto"
             onClick={() => setCreatedDemoPass(null)}
           >
             Generate Another Preview
           </Button>
-          <Button size="lg" variant="ghost" asChild>
+          <Button size="lg" variant="ghost" className="w-full sm:w-auto" asChild>
             <Link to={`/events/${event.slug}`}>Back to Event</Link>
           </Button>
         </div>
@@ -161,16 +162,16 @@ export function BookingPage() {
   }
 
   return (
-    <div className="container py-10 sm:py-14">
+    <div className="container py-6 pb-28 sm:py-14 lg:pb-14">
       <Link
         to={`/events/${event.slug}`}
-        className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-[#A5A3B5] hover:text-white"
+        className="mb-4 inline-flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#A5A3B5] hover:text-white sm:mb-6"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to {event.name}
       </Link>
 
-      <div className="mb-8 flex items-start gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-100">
+      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs sm:mb-8 sm:p-4 sm:text-sm text-amber-100">
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
         <div>
           <strong className="text-white">Frontend Pass Preview:</strong> This
@@ -189,9 +190,9 @@ export function BookingPage() {
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-          <div className="space-y-5 rounded-3xl border border-white/10 bg-[#101020]/90 p-6">
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
+        <form id="booking-form" onSubmit={handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8">
+          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/90 p-4 sm:space-y-5 sm:rounded-3xl sm:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#FF4FA3]">
@@ -261,7 +262,7 @@ export function BookingPage() {
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#101020] text-white hover:border-[#7546FF]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#101020] text-white hover:border-[#7546FF] sm:h-9 sm:w-9"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -274,7 +275,7 @@ export function BookingPage() {
                     setQuantity((q) => Math.min(activeTier.maxPerOrder, q + 1))
                   }
                   aria-label="Increase quantity"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#101020] text-white hover:border-[#7546FF]"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#101020] text-white hover:border-[#7546FF] sm:h-9 sm:w-9"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -282,7 +283,7 @@ export function BookingPage() {
             </div>
           </div>
 
-          <div className="space-y-5 rounded-3xl border border-white/10 bg-[#101020]/90 p-6">
+          <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/90 p-4 sm:space-y-5 sm:rounded-3xl sm:p-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#FF4FA3]">
                 Step 2
@@ -343,13 +344,13 @@ export function BookingPage() {
           </div>
         </form>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="space-y-5 rounded-3xl border border-white/15 bg-[#101020] p-6 shadow-2xl">
-            <div className="flex items-start gap-4">
+        <aside className="order-first lg:order-last lg:sticky lg:top-28 lg:self-start">
+          <div className="space-y-4 rounded-2xl border border-white/15 bg-[#101020] p-4 shadow-2xl sm:space-y-5 sm:rounded-3xl sm:p-6">
+            <div className="flex items-start gap-3.5 sm:gap-4">
               <img
                 src={event.posterImage}
                 alt={event.name}
-                className="h-24 w-18 shrink-0 rounded-xl border border-white/10 object-cover"
+                className="h-24 w-[72px] shrink-0 rounded-xl border border-white/10 object-cover"
               />
               <div className="min-w-0">
                 <Badge variant="pink" className="mb-1.5">
@@ -396,6 +397,32 @@ export function BookingPage() {
             </div>
           </div>
         </aside>
+      </div>
+
+      {/* Sticky Mobile Summary Submit Bar */}
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-white/10 bg-[#0B0B18]/95 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-medium text-[#A5A3B5]">
+              {activeTier.name} × {quantity}
+            </p>
+            <p className="truncate font-display text-sm font-bold text-[#FF9ECE]">
+              {totalPreview !== null
+                ? formatINR(totalPreview)
+                : 'At Counter / Enquiry'}
+            </p>
+          </div>
+          <Button
+            type="submit"
+            form="booking-form"
+            size="sm"
+            className="h-10 shrink-0 px-4"
+            disabled={isSubmitting}
+          >
+            <Ticket className="h-4 w-4" />
+            Generate Pass
+          </Button>
+        </div>
       </div>
     </div>
   )

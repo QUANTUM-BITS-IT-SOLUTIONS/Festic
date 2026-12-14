@@ -26,8 +26,8 @@ const ICON_MAP: Record<
 
 export function CategoriesPage() {
   return (
-    <div className="container py-12 sm:py-16">
-      <div className="mb-10 max-w-2xl space-y-3">
+    <div className="container py-6 sm:py-16">
+      <div className="mb-6 max-w-2xl space-y-2.5 sm:mb-10 sm:space-y-3">
         <Badge variant="pink">Event Genres</Badge>
         <h1 className="font-display text-3xl font-extrabold text-white sm:text-5xl">
           Explore Event Categories
@@ -38,7 +38,7 @@ export function CategoriesPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((cat) => {
           const Icon = ICON_MAP[cat.iconName]
           const categoryEvents = EVENTS.filter((e) => e.category === cat.name)

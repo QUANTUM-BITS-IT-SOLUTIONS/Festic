@@ -27,9 +27,9 @@ export function MyTicketsPage() {
   )
 
   return (
-    <div className="container space-y-14 py-10 sm:py-14">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2.5">
+    <div className="container space-y-8 py-6 sm:space-y-14 sm:py-14">
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div className="space-y-2 sm:space-y-2.5">
           <Badge variant="pink">Ticket Wallet</Badge>
           <h1 className="font-display text-3xl font-extrabold text-white sm:text-5xl">
             My Tickets
@@ -39,7 +39,7 @@ export function MyTicketsPage() {
             visualization.
           </p>
         </div>
-        <Button asChild>
+        <Button className="w-full sm:w-auto" asChild>
           <Link to="/events">
             <Ticket className="h-4 w-4" />
             Explore Events
@@ -68,6 +68,7 @@ export function MyTicketsPage() {
                 <Button
                   size="sm"
                   variant="ghost"
+                  className="w-full sm:w-auto"
                   onClick={() => setInspectTicket(booking)}
                 >
                   <QrCode className="h-4 w-4 text-[#FF4FA3]" />
@@ -131,7 +132,7 @@ export function MyTicketsPage() {
           </DialogHeader>
           {inspectTicket && (
             <div className="flex flex-col items-center gap-4 py-3">
-              <QrCodeSvg value={inspectTicket.qrPayload} size={220} />
+              <QrCodeSvg value={inspectTicket.qrPayload} size={200} />
               <div className="space-y-1 text-xs text-[#A5A3B5]">
                 <p className="font-semibold text-white">
                   {inspectTicket.tierName} × {inspectTicket.quantity}

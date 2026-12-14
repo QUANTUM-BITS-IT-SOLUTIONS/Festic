@@ -73,9 +73,9 @@ export function EventDetailsPage() {
   }
 
   return (
-    <div className="pb-20">
+    <div className="pb-28 lg:pb-20">
       {/* Top Breadcrumb & Poster Backdrop */}
-      <section className="relative overflow-hidden border-b border-white/10 pt-8 pb-12">
+      <section className="relative overflow-hidden border-b border-white/10 pt-5 pb-8 sm:pt-8 sm:pb-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-3xl"
@@ -89,15 +89,15 @@ export function EventDetailsPage() {
         <div className="container relative">
           <Link
             to="/events"
-            className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-[#A5A3B5] hover:text-white"
+            className="mb-4 inline-flex min-h-[36px] items-center gap-2 text-xs font-semibold text-[#A5A3B5] hover:text-white sm:mb-6"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all events
           </Link>
 
-          <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
+          <div className="grid gap-6 lg:grid-cols-[360px_1fr] lg:gap-8">
             {/* Poster + Switcher */}
-            <div className="mx-auto w-full max-w-[360px] space-y-3">
+            <div className="mx-auto w-full max-w-[300px] space-y-3 sm:max-w-[360px]">
               <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0B0B16] shadow-2xl">
                 <img
                   src={activePoster}
@@ -147,45 +147,46 @@ export function EventDetailsPage() {
                   )}
                 </div>
 
-                <h1 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-4xl lg:text-5xl">
+                <h1 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-4xl lg:text-5xl">
                   {event.name}
                 </h1>
-                <p className="max-w-2xl text-base leading-relaxed text-[#C7C4D6]">
+                <p className="max-w-2xl text-sm leading-relaxed text-[#C7C4D6] sm:text-base">
                   {event.tagline}
                 </p>
 
                 {/* Meta Grid */}
-                <div className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3">
-                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5">
-                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
-                      <Calendar className="h-4 w-4 text-[#7546FF]" />
+                <div className="grid grid-cols-2 gap-2.5 pt-1 sm:gap-3 sm:pt-2 lg:grid-cols-3">
+                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5">
+                    <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
+                      <Calendar className="h-4 w-4 shrink-0 text-[#7546FF]" />
                       <span>Date</span>
                     </div>
-                    <p className="mt-1 font-semibold text-white">
+                    <p className="mt-1 text-sm font-semibold text-white sm:text-base">
                       {event.displayDate}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5">
-                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
-                      <Clock className="h-4 w-4 text-[#FF4FA3]" />
+                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5">
+                    <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
+                      <Clock className="h-4 w-4 shrink-0 text-[#FF4FA3]" />
                       <span>Time</span>
                     </div>
-                    <p className="mt-1 font-semibold text-white">{event.time}</p>
+                    <p className="mt-1 text-sm font-semibold text-white sm:text-base">{event.time}</p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5 sm:col-span-2 lg:col-span-1">
-                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
-                      <MapPin className="h-4 w-4 text-[#7546FF]" />
+                  <div className="col-span-2 rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5 lg:col-span-1">
+                    <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
+                      <MapPin className="h-4 w-4 shrink-0 text-[#7546FF]" />
                       <span>Venue</span>
                     </div>
-                    <p className="mt-1 font-semibold text-white">{event.venue}</p>
+                    <p className="mt-1 text-sm font-semibold text-white sm:text-base">{event.venue}</p>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Button
                   size="lg"
+                  className="col-span-2 w-full sm:w-auto"
                   onClick={() =>
                     navigate(
                       `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
@@ -198,6 +199,7 @@ export function EventDetailsPage() {
                 <Button
                   size="lg"
                   variant="outline"
+                  className="w-full sm:w-auto"
                   onClick={() => toggleSaveEvent(event.id)}
                 >
                   <Heart
@@ -208,7 +210,7 @@ export function EventDetailsPage() {
                   />
                   {saved ? 'Saved' : 'Save Event'}
                 </Button>
-                <Button size="lg" variant="ghost" onClick={handleCopyLink}>
+                <Button size="lg" variant="ghost" className="w-full sm:w-auto" onClick={handleCopyLink}>
                   {copiedLink ? (
                     <>
                       <Check className="h-4 w-4 text-emerald-400" />
@@ -228,18 +230,24 @@ export function EventDetailsPage() {
       </section>
 
       {/* Main Content + Sticky Booking Sidebar */}
-      <section className="container pt-10">
-        <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-          <div>
+      <section className="container pt-6 sm:pt-10">
+        <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
+          <div className="min-w-0">
             <Tabs defaultValue="overview">
               <TabsList className="w-full justify-start overflow-x-auto no-scrollbar">
-                <TabsTrigger value="overview">Overview &amp; Highlights</TabsTrigger>
-                <TabsTrigger value="tiers">Passes &amp; Counters</TabsTrigger>
-                <TabsTrigger value="venue">Venue &amp; Organiser</TabsTrigger>
+                <TabsTrigger value="overview" className="px-3 text-xs sm:px-4 sm:text-sm">
+                  Overview &amp; Highlights
+                </TabsTrigger>
+                <TabsTrigger value="tiers" className="px-3 text-xs sm:px-4 sm:text-sm">
+                  Passes &amp; Counters
+                </TabsTrigger>
+                <TabsTrigger value="venue" className="px-3 text-xs sm:px-4 sm:text-sm">
+                  Venue &amp; Organiser
+                </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="overview" className="space-y-6">
-                <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+              <TabsContent value="overview" className="space-y-5 sm:space-y-6">
+                <div className="space-y-3.5 rounded-2xl border border-white/10 bg-[#101020]/80 p-4 sm:space-y-4 sm:p-6">
                   <h2 className="font-display text-2xl font-bold text-white">
                     About This Event
                   </h2>
@@ -493,6 +501,34 @@ export function EventDetailsPage() {
           </aside>
         </div>
       </section>
+
+      {/* Sticky Mobile Action Bar */}
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-white/10 bg-[#0B0B18]/95 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-[11px] font-medium text-[#A5A3B5]">
+              {activeTier.name}
+            </p>
+            <p className="truncate font-display text-sm font-bold text-[#FF9ECE]">
+              {activeTier.price !== null
+                ? formatINR(activeTier.price)
+                : activeTier.priceLabel || 'Pass Enquiry'}
+            </p>
+          </div>
+          <Button
+            size="sm"
+            className="h-10 shrink-0 px-4"
+            onClick={() =>
+              navigate(
+                `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
+              )
+            }
+          >
+            <Ticket className="h-4 w-4" />
+            Get Demo Pass
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }

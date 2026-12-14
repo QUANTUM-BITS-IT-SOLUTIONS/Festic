@@ -26,12 +26,19 @@
 
   * {
     @apply border-border;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: #080812;
     color: #ffffff;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   body {
@@ -93,5 +100,9 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }

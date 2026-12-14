@@ -67,8 +67,8 @@ export function SellTicketsPage() {
   }
 
   return (
-    <div className="pb-20">
-      <section className="relative overflow-hidden border-b border-white/10 py-14 sm:py-20">
+    <div className="pb-12 sm:pb-20">
+      <section className="relative overflow-hidden border-b border-white/10 py-8 sm:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#7546FF]/25 blur-[130px]"
@@ -81,23 +81,23 @@ export function SellTicketsPage() {
         <div className="container relative">
           <div className="mx-auto max-w-3xl space-y-5 text-center">
             <Badge variant="pink">Festic for Organisers</Badge>
-            <h1 className="font-display text-4xl font-extrabold leading-snug text-white sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-5xl lg:text-6xl">
               List &amp; Promote Your Event in{' '}
               <span className="text-neon-gradient">Alwar &amp; Beyond</span>
             </h1>
-            <p className="text-base leading-relaxed text-[#A5A3B5] sm:text-lg">
+            <p className="text-sm leading-relaxed text-[#A5A3B5] sm:text-lg">
               Built for event collectives, hotels, clubs, and campus fests.
               Showcase your posters, venue details, and offline or digital pass
               counters in one sleek experience.
             </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Button size="lg" asChild>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:justify-center">
+              <Button size="lg" className="w-full sm:w-auto" asChild>
                 <a href="#organiser-demo-form">
                   Submit Event Brief
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                 <Link to="/events/the-filmy-club-new-years-eve">
                   See Live Event Example
                 </Link>
@@ -107,8 +107,8 @@ export function SellTicketsPage() {
         </div>
       </section>
 
-      <section className="container py-16">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="container py-10 sm:py-16">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {[
             {
               icon: Ticket,
@@ -152,8 +152,8 @@ export function SellTicketsPage() {
         </div>
       </section>
 
-      <section id="organiser-demo-form" className="container pt-4">
-        <div className="grid gap-10 rounded-3xl border border-white/12 bg-[#101020]/90 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <section id="organiser-demo-form" className="container pt-2 sm:pt-4">
+        <div className="grid gap-8 rounded-2xl border border-white/12 bg-[#101020]/90 p-4 sm:gap-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
             <Badge variant="default">Organiser Onboarding</Badge>
             <h2 className="font-display text-3xl font-extrabold text-white">

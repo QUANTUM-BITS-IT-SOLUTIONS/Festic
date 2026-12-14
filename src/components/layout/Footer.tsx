@@ -7,10 +7,10 @@ import { CITIES } from '@/data/cities'
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#06060E]">
-      <div className="container py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr]">
+      <div className="container py-10 pb-24 md:py-14">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr] lg:gap-10">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="col-span-2 space-y-4 lg:col-span-1">
             <BrandLogo variant="full" height={26} />
             <p className="max-w-sm text-sm leading-relaxed text-[#A5A3B5]">
               Your City. Your Events. Your Festic. Connecting Alwar with live
@@ -70,7 +70,7 @@ export function Footer() {
           </div>
 
           {/* Real Event Contact Desk from Poster */}
-          <div className="space-y-4">
+          <div className="col-span-2 space-y-4 lg:col-span-1">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
               The Filmy Club Helpdesk
             </h4>
