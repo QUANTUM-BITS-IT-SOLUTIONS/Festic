@@ -1,0 +1,24 @@
+# Optional: run PostgreSQL in Docker for local development.
+# Not required - `npm run db:up` boots an embedded PostgreSQL instead.
+#   docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: festic-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: festic
+      POSTGRES_PASSWORD: festic
+      POSTGRES_DB: festic
+    ports:
+      - "55432:5432"
+    volumes:
+      - festic-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U festic -d festic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  festic-pgdata:
