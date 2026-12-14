@@ -1,0 +1,1 @@
+S:/Festic/node_modules/@embedded-postgres/windows-x64/native/bin/postgres.exe "-D" "S:\Festic\.pgdata\pg" "-p" "55432"
