@@ -1,0 +1,11 @@
+<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="festicGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7546FF" />
+      <stop offset="100%" stop-color="#FF4FA3" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#101020" stroke="url(#festicGrad)" stroke-width="2" />
+  <path d="M14 13H30V18.5H19.5V21.5H27.5V26.5H19.5V33H14V13Z" fill="url(#festicGrad)" />
+  <circle cx="30" cy="29.5" r="3" fill="#FF4FA3" />
+</svg>

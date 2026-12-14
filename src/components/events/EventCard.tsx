@@ -1,0 +1,125 @@
+import { Link } from 'react-router-dom'
+import { Calendar, CheckCircle2, Heart, MapPin } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Badge } from '@/components/ui/badge'
+import { useFestic } from '@/hooks/useFestic'
+import type { FesticEvent } from '@/types'
+import { cn } from '@/utils/cn'
+import { formatINR, formatShortDate } from '@/utils/format'
+
+interface EventCardProps {
+  event: FesticEvent
+  index?: number
+}
+
+export function EventCard({ event, index = 0 }: EventCardProps) {
+  const { isEventSaved, toggleSaveEvent } = useFestic()
+  const saved = isEventSaved(event.id)
+  const shortDate = formatShortDate(event.date)
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.06, 0.3) }}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101020]/90 glass-panel-hover"
+    >
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0B0B18]">
+        <Link to={`/events/${event.slug}`} className="block h-full w-full">
+          <img
+            src={event.posterImage}
+            alt={event.name}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+        </Link>
+
+        {/* Bottom gradient fade */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080812]/90 via-transparent to-transparent" />
+
+        {/* Top badges */}
+        <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-2">
+          <Badge variant="confirmed" className="backdrop-blur-md">
+            <CheckCircle2 className="h-3 w-3" />
+            Confirmed Event
+          </Badge>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault()
+              toggleSaveEvent(event.id)
+            }}
+            aria-label={saved ? 'Remove from saved events' : 'Save event'}
+            className={cn(
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all',
+              saved
+                ? 'border-[#FF4FA3]/60 bg-[#FF4FA3]/25 text-[#FF4FA3]'
+                : 'border-white/15 bg-[#080812]/65 text-white/80 hover:border-white/35 hover:text-white',
+            )}
+          >
+            <Heart className={cn('h-4 w-4', saved && 'fill-current')} />
+          </button>
+        </div>
+
+        {/* Date pill & Category at bottom of image */}
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+          <Badge variant="default" className="backdrop-blur-md">
+            {event.category}
+          </Badge>
+          <div className="flex flex-col items-center rounded-xl border border-white/15 bg-[#080812]/85 px-2.5 py-1.5 text-center backdrop-blur-md">
+            <span className="text-[10px] font-bold tracking-wider text-[#FF4FA3]">
+              {shortDate.month}
+            </span>
+            <span className="font-display text-base font-extrabold leading-none text-white">
+              {shortDate.day}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-4">
+        <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-normal text-[#A5A3B5]">
+          <Calendar className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
+          <span>{event.displayDate}</span>
+          <span>•</span>
+          <span>{event.time}</span>
+        </div>
+
+        <Link
+          to={`/events/${event.slug}`}
+          className="font-display text-lg font-bold leading-snug tracking-normal text-white transition-colors group-hover:text-[#D9C7FF] line-clamp-2"
+        >
+          {event.name}
+        </Link>
+
+        <div className="mt-2.5 flex items-center gap-1.5 text-xs leading-normal text-[#A5A3B5]">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
+          <span className="truncate">{event.venue}</span>
+        </div>
+
+        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-3.5 mt-4">
+          <div className="space-y-0.5">
+            <p className="text-[11px] uppercase tracking-wider text-[#A5A3B5]">
+              Tickets
+            </p>
+            <p className="font-display text-sm font-bold leading-tight text-white">
+              {event.ticketPrice !== null
+                ? formatINR(event.ticketPrice)
+                : event.priceSummaryLabel}
+            </p>
+          </div>
+
+          <Link
+            to={`/events/${event.slug}`}
+            className="inline-flex h-9 items-center justify-center rounded-xl bg-white/[0.07] px-4 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-[#7546FF] hover:to-[#FF4FA3]"
+          >
+            View Details
+          </Link>
+        </div>
+      </div>
+    </motion.article>
+  )
+}

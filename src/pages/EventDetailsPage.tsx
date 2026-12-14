@@ -1,0 +1,498 @@
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Clock,
+  Heart,
+  MapPin,
+  Phone,
+  Share2,
+  ShieldAlert,
+  Sparkles,
+  Store,
+  Ticket,
+} from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { EVENTS } from '@/data/events'
+import { useFestic } from '@/hooks/useFestic'
+import { cn } from '@/utils/cn'
+import { formatINR } from '@/utils/format'
+
+export function EventDetailsPage() {
+  const { slug } = useParams<{ slug: string }>()
+  const navigate = useNavigate()
+  const { isEventSaved, toggleSaveEvent } = useFestic()
+
+  const event = useMemo(() => EVENTS.find((e) => e.slug === slug), [slug])
+  const [selectedTierId, setSelectedTierId] = useState<string>('')
+  const [activePosterIdx, setActivePosterIdx] = useState(0)
+  const [copiedLink, setCopiedLink] = useState(false)
+
+  if (!event) {
+    return (
+      <div className="container py-24 text-center">
+        <h1 className="font-display text-3xl font-extrabold text-white">
+          Event Not Found
+        </h1>
+        <p className="mt-2 text-sm text-[#A5A3B5]">
+          The event you’re looking for is not currently listed.
+        </p>
+        <Button className="mt-6" asChild>
+          <Link to="/events">Back to Event Discovery</Link>
+        </Button>
+      </div>
+    )
+  }
+
+  const posterList =
+    event.galleryImages && event.galleryImages.length > 0
+      ? event.galleryImages
+      : [event.posterImage]
+  const activePoster = posterList[activePosterIdx] ?? event.posterImage
+
+  const activeTier =
+    event.ticketCategories.find((t) => t.id === selectedTierId) ??
+    event.ticketCategories[0]
+
+  const saved = isEventSaved(event.id)
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopiedLink(true)
+      setTimeout(() => setCopiedLink(false), 2000)
+    } catch {
+      setCopiedLink(false)
+    }
+  }
+
+  return (
+    <div className="pb-20">
+      {/* Top Breadcrumb & Poster Backdrop */}
+      <section className="relative overflow-hidden border-b border-white/10 pt-8 pb-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-3xl"
+          style={{ backgroundImage: `url(${event.posterImage})` }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080812]/80 via-[#080812]/90 to-[#080812]"
+        />
+
+        <div className="container relative">
+          <Link
+            to="/events"
+            className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-[#A5A3B5] hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to all events
+          </Link>
+
+          <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
+            {/* Poster + Switcher */}
+            <div className="mx-auto w-full max-w-[360px] space-y-3">
+              <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0B0B16] shadow-2xl">
+                <img
+                  src={activePoster}
+                  alt={event.name}
+                  className="w-full object-contain"
+                />
+              </div>
+              {posterList.length > 1 && (
+                <div className="flex items-center gap-2.5">
+                  {posterList.map((imgUrl, idx) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      onClick={() => setActivePosterIdx(idx)}
+                      className={cn(
+                        'overflow-hidden rounded-xl border-2 transition-all',
+                        idx === activePosterIdx
+                          ? 'border-[#FF4FA3] shadow-neon-pink'
+                          : 'border-white/15 opacity-70 hover:opacity-100',
+                      )}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`${event.name} poster ${idx + 1}`}
+                        className="h-16 w-14 object-cover"
+                      />
+                    </button>
+                  ))}
+                  <span className="text-xs text-[#A5A3B5]">
+                    Official Posters ({activePosterIdx + 1}/{posterList.length})
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Event Core Meta */}
+            <div className="flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="confirmed">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Confirmed Event
+                  </Badge>
+                  <Badge variant="default">{event.category}</Badge>
+                  {event.dressCode && (
+                    <Badge variant="outline">{event.dressCode}</Badge>
+                  )}
+                </div>
+
+                <h1 className="font-display text-3xl font-extrabold leading-snug text-white sm:text-4xl lg:text-5xl">
+                  {event.name}
+                </h1>
+                <p className="max-w-2xl text-base leading-relaxed text-[#C7C4D6]">
+                  {event.tagline}
+                </p>
+
+                {/* Meta Grid */}
+                <div className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5">
+                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
+                      <Calendar className="h-4 w-4 text-[#7546FF]" />
+                      <span>Date</span>
+                    </div>
+                    <p className="mt-1 font-semibold text-white">
+                      {event.displayDate}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5">
+                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
+                      <Clock className="h-4 w-4 text-[#FF4FA3]" />
+                      <span>Time</span>
+                    </div>
+                    <p className="mt-1 font-semibold text-white">{event.time}</p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3.5 sm:col-span-2 lg:col-span-1">
+                    <div className="flex items-center gap-2 text-xs text-[#A5A3B5]">
+                      <MapPin className="h-4 w-4 text-[#7546FF]" />
+                      <span>Venue</span>
+                    </div>
+                    <p className="mt-1 font-semibold text-white">{event.venue}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button
+                  size="lg"
+                  onClick={() =>
+                    navigate(
+                      `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
+                    )
+                  }
+                >
+                  <Ticket className="h-4 w-4" />
+                  Demo Pass Preview
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => toggleSaveEvent(event.id)}
+                >
+                  <Heart
+                    className={cn(
+                      'h-4 w-4',
+                      saved && 'fill-[#FF4FA3] text-[#FF4FA3]',
+                    )}
+                  />
+                  {saved ? 'Saved' : 'Save Event'}
+                </Button>
+                <Button size="lg" variant="ghost" onClick={handleCopyLink}>
+                  {copiedLink ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-400" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-4 w-4" />
+                      Share
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content + Sticky Booking Sidebar */}
+      <section className="container pt-10">
+        <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
+          <div>
+            <Tabs defaultValue="overview">
+              <TabsList className="w-full justify-start overflow-x-auto no-scrollbar">
+                <TabsTrigger value="overview">Overview &amp; Highlights</TabsTrigger>
+                <TabsTrigger value="tiers">Passes &amp; Counters</TabsTrigger>
+                <TabsTrigger value="venue">Venue &amp; Organiser</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="overview" className="space-y-6">
+                <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+                  <h2 className="font-display text-2xl font-bold text-white">
+                    About This Event
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[#C9C6D8] sm:text-base">
+                    {event.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {event.tags.map((tag) => (
+                      <Badge key={tag} variant="outline">
+                        #{tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Event Highlights
+                  </h3>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {event.eventHighlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#080812]/65 p-3.5 text-sm leading-relaxed text-[#DFDCEB]"
+                      >
+                        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4FA3]" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="tiers" className="space-y-4">
+                {event.ticketCategories.map((tier) => {
+                  const isSelected = tier.id === activeTier.id
+                  return (
+                    <div
+                      key={tier.id}
+                      onClick={() => setSelectedTierId(tier.id)}
+                      className={cn(
+                        'cursor-pointer rounded-2xl border p-5 transition-all',
+                        isSelected
+                          ? 'border-[#7546FF] bg-[#7546FF]/10 shadow-neon-purple'
+                          : 'border-white/10 bg-[#101020]/80 hover:border-white/25',
+                      )}
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                          <h3 className="font-display text-lg font-bold text-white">
+                            {tier.name}
+                          </h3>
+                          <p className="mt-1 text-sm text-[#A5A3B5]">
+                            {tier.description}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-display text-base font-bold text-[#FF9ECE]">
+                            {tier.price !== null
+                              ? formatINR(tier.price)
+                              : tier.priceLabel || 'Pass Enquiry'}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {tier.perks.map((perk) => (
+                          <span
+                            key={perk}
+                            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#080812]/80 px-3 py-1 text-xs text-[#DCD9EA]"
+                          >
+                            <Check className="h-3 w-3 text-[#FF4FA3]" />
+                            {perk}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-4 flex justify-end border-t border-white/10 pt-3">
+                        <Button
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            navigate(
+                              `/booking/${event.id}?tier=${encodeURIComponent(tier.id)}`,
+                            )
+                          }}
+                        >
+                          Preview Demo Pass
+                        </Button>
+                      </div>
+                    </div>
+                  )
+                })}
+
+                {event.offlineCounters && (
+                  <div className="space-y-3 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+                    <h3 className="font-display text-xl font-bold text-white">
+                      Official Offline Ticket Counters
+                    </h3>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {event.offlineCounters.map((counter) => (
+                        <div
+                          key={counter.name}
+                          className="rounded-xl border border-white/10 bg-[#080812]/70 p-4"
+                        >
+                          <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                            <Store className="h-4 w-4 text-[#FF4FA3]" />
+                            <span>{counter.name}</span>
+                          </div>
+                          <p className="mt-1 text-xs text-[#A5A3B5]">
+                            {counter.location}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </TabsContent>
+
+              <TabsContent value="venue" className="space-y-6">
+                <div className="space-y-3 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+                  <h3 className="font-display text-xl font-bold text-white">
+                    Venue Details
+                  </h3>
+                  <p className="text-base font-semibold text-[#D6C5FF]">
+                    {event.venue}
+                  </p>
+                  <p className="text-sm text-[#A5A3B5]">{event.venueAddress}</p>
+                  {event.contactNumbers && (
+                    <div className="flex flex-wrap items-center gap-3 pt-1 text-sm text-white">
+                      <Phone className="h-4 w-4 text-[#FF4FA3]" />
+                      <span>Event Helpline:</span>
+                      {event.contactNumbers.map((num) => (
+                        <a
+                          key={num}
+                          href={`tel:${num}`}
+                          className="font-semibold text-[#D6C5FF] hover:underline"
+                        >
+                          {num}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-display text-xl font-bold text-white">
+                          {event.organiser.name}
+                        </h3>
+                        {event.organiser.verified && (
+                          <BadgeCheck className="h-5 w-5 text-[#7546FF]" />
+                        )}
+                      </div>
+                      <p className="text-sm text-[#A5A3B5]">
+                        {event.organiser.tagline}
+                      </p>
+                      {event.organiser.prManagedBy && (
+                        <p className="text-xs text-[#DCD9EA]">
+                          PR Managed By:{' '}
+                          <strong className="text-white">
+                            {event.organiser.prManagedBy}
+                          </strong>
+                        </p>
+                      )}
+                      {event.organiser.ticketingPartner && (
+                        <p className="text-xs text-[#DCD9EA]">
+                          Ticketing Partner:{' '}
+                          <strong className="text-white">
+                            {event.organiser.ticketingPartner}
+                          </strong>
+                        </p>
+                      )}
+                    </div>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link to="/sell-tickets">List Your Event</Link>
+                    </Button>
+                  </div>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          {/* Right Sticky Demo Booking Box */}
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="space-y-5 rounded-3xl border border-white/15 bg-[#101020] p-6 shadow-2xl">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-[#A5A3B5]">
+                  Selected Option
+                </p>
+                <p className="font-display text-lg font-bold text-white">
+                  {activeTier.name}
+                </p>
+                <p className="mt-0.5 text-xs text-[#FF9ECE]">
+                  {activeTier.price !== null
+                    ? formatINR(activeTier.price)
+                    : activeTier.priceLabel}
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                {event.ticketCategories.map((tier) => (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    onClick={() => setSelectedTierId(tier.id)}
+                    className={cn(
+                      'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-all',
+                      tier.id === activeTier.id
+                        ? 'border-[#7546FF] bg-[#7546FF]/15 text-white'
+                        : 'border-white/10 bg-[#080812]/70 text-[#A5A3B5] hover:text-white',
+                    )}
+                  >
+                    <span className="font-medium">{tier.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <Button
+                size="lg"
+                className="w-full"
+                onClick={() =>
+                  navigate(
+                    `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
+                  )
+                }
+              >
+                Continue to Demo Pass Preview
+              </Button>
+
+              {event.contactNumbers && (
+                <div className="rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
+                  <p className="font-semibold text-white">Direct Booking Enquiries</p>
+                  <p className="mt-1">
+                    Call {event.contactNumbers.join(' / ')} or visit Shutter Cafe
+                    (Jail Circle) &amp; Kagzi Dry Fruits (Nangli Circle).
+                  </p>
+                </div>
+              )}
+
+              <div className="flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-xs text-amber-200">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  Online payment is not enabled in this frontend build. Demo
+                  passes generated here are preview-only.
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  )
+}

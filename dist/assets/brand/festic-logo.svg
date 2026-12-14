@@ -1,0 +1,17 @@
+<svg width="168" height="44" viewBox="0 0 168 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="festicLogoGrad" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7546FF" />
+      <stop offset="100%" stop-color="#FF4FA3" />
+    </linearGradient>
+    <linearGradient id="festicTextAccent" x1="56" y1="10" x2="160" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FF4FA3" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#101020" stroke="url(#festicLogoGrad)" stroke-width="2" />
+  <path d="M14 12.5H30V18H19.5V21.2H27.5V26.2H19.5V32.5H14V12.5Z" fill="url(#festicLogoGrad)" />
+  <circle cx="30" cy="29.5" r="3" fill="#FF4FA3" />
+  <text x="54" y="30" fill="#FFFFFF" font-family="Syne, Space Grotesk, sans-serif" font-weight="800" font-size="24" letter-spacing="0.06em">FESTIC</text>
+</svg>
