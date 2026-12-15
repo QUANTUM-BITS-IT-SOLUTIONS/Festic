@@ -5,8 +5,6 @@ import {
   MapPin,
   Menu,
   Sparkles,
-  Ticket,
-  User,
   X,
 } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
@@ -24,7 +22,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const navigate = useNavigate()
-  const { selectedCitySlug, setSelectedCitySlug, demoUser, demoBookings } = useFestic()
+  const { selectedCitySlug, setSelectedCitySlug } = useFestic()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [cityMenuOpen, setCityMenuOpen] = useState(false)
 
@@ -125,41 +123,11 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Tickets & Demo Account */}
+        {/* Right: Primary CTA */}
         <div className="hidden items-center gap-2.5 md:flex">
-          <Link
-            to="/my-tickets"
-            className="relative inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#101020] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#7546FF]/60"
-          >
-            <Ticket className="h-4 w-4 text-[#FF4FA3]" />
-            <span>My Tickets</span>
-            {demoBookings.length > 0 && (
-              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] px-1.5 text-[10px] font-bold text-white">
-                {demoBookings.length}
-              </span>
-            )}
-          </Link>
-
-          {demoUser ? (
-            <Link
-              to="/profile"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#7546FF]/40 bg-[#7546FF]/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#7546FF]/25"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-[11px] font-bold">
-                {demoUser.avatarInitials}
-              </span>
-              <span className="max-w-[100px] truncate">{demoUser.name}</span>
-            </Link>
-          ) : (
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/login">Login</Link>
-              </Button>
-              <Button size="sm" asChild>
-                <Link to="/register">Register</Link>
-              </Button>
-            </div>
-          )}
+          <Button size="sm" asChild>
+            <Link to="/events">Explore Events</Link>
+          </Button>
         </div>
 
         {/* Mobile Toggle */}
@@ -221,42 +189,6 @@ export function Navbar() {
                 {item.label}
               </NavLink>
             ))}
-
-            <Link
-              to="/my-tickets"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-white hover:bg-white/5"
-            >
-              <span className="flex items-center gap-2">
-                <Ticket className="h-4 w-4 text-[#FF4FA3]" />
-                My Tickets
-              </span>
-              {demoBookings.length > 0 && (
-                <span className="rounded-full bg-[#7546FF] px-2 py-0.5 text-xs font-bold">
-                  {demoBookings.length}
-                </span>
-              )}
-            </Link>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4">
-            {demoUser ? (
-              <Button asChild className="col-span-2" onClick={() => setMobileOpen(false)}>
-                <Link to="/profile">
-                  <User className="h-4 w-4" />
-                  Profile ({demoUser.name})
-                </Link>
-              </Button>
-            ) : (
-              <>
-                <Button variant="outline" asChild onClick={() => setMobileOpen(false)}>
-                  <Link to="/login">Login</Link>
-                </Button>
-                <Button asChild onClick={() => setMobileOpen(false)}>
-                  <Link to="/register">Register</Link>
-                </Button>
-              </>
-            )}
           </div>
         </div>
       )}

@@ -22,14 +22,12 @@ import {
   Zap,
 } from 'lucide-react'
 import { SectionHeader } from '@/components/common/SectionHeader'
-import { DigitalTicketCard } from '@/components/events/DigitalTicketCard'
 import { EventCard } from '@/components/events/EventCard'
 import { EventSearchBar } from '@/components/events/EventSearchBar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { CATEGORIES, type CategoryMeta } from '@/data/categories'
 import { EVENTS } from '@/data/events'
-import type { DemoBooking } from '@/types'
 import { cn } from '@/utils/cn'
 
 const CATEGORY_ICON_MAP: Record<
@@ -55,7 +53,6 @@ const UPCOMING_TABS = [
 export function HomePage() {
   const [activeTab, setActiveTab] =
     useState<(typeof UPCOMING_TABS)[number]>('All Events')
-  const [previewTierIdx, setPreviewTierIdx] = useState(0)
 
   const featuredConfirmed = EVENTS[0]
 
@@ -68,37 +65,6 @@ export function HomePage() {
     () => EVENTS.filter((e) => e.citySlug === 'alwar'),
     [],
   )
-
-  const selectedPreviewTier =
-    featuredConfirmed?.ticketCategories[previewTierIdx] ??
-    featuredConfirmed?.ticketCategories[0]
-
-  const sampleTicketPreview: DemoBooking | null = useMemo(() => {
-    if (!featuredConfirmed || !selectedPreviewTier) return null
-    return {
-      id: 'preview-pass',
-      bookingCode: `FST-PREVIEW-${previewTierIdx + 1}`,
-      eventId: featuredConfirmed.id,
-      eventSlug: featuredConfirmed.slug,
-      eventName: featuredConfirmed.name,
-      eventPoster: featuredConfirmed.posterImage,
-      eventDate: featuredConfirmed.displayDate,
-      eventTime: featuredConfirmed.time,
-      venue: featuredConfirmed.venue,
-      city: featuredConfirmed.city,
-      tierId: selectedPreviewTier.id,
-      tierName: selectedPreviewTier.name,
-      quantity: 1,
-      unitPrice: selectedPreviewTier.price,
-      totalAmount: selectedPreviewTier.price,
-      attendeeName: 'Guest Name (Preview)',
-      attendeeEmail: '',
-      attendeePhone: '',
-      bookedAt: new Date().toISOString(),
-      qrPayload: `FESTIC|PREVIEW|${featuredConfirmed.id}|${selectedPreviewTier.id}`,
-      isDemoPass: true,
-    }
-  }, [featuredConfirmed, previewTierIdx, selectedPreviewTier])
 
   return (
     <div className="pb-10 sm:pb-16">
@@ -358,18 +324,13 @@ export function HomePage() {
 
                 <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <Button size="lg" className="w-full sm:w-auto" asChild>
-                    <Link to={`/booking/${featuredConfirmed.id}`}>
-                      Demo Pass Preview
+                    <Link to={`/events/${featuredConfirmed.slug}`}>
+                      View Posters &amp; Details
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
-                    <Link to={`/events/${featuredConfirmed.slug}`}>
-                      View Posters &amp; Details
-                    </Link>
-                  </Button>
                   {featuredConfirmed.contactNumbers?.[0] && (
-                    <Button size="lg" variant="ghost" className="w-full sm:w-auto" asChild>
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                       <a href={`tel:${featuredConfirmed.contactNumbers[0]}`}>
                         <Phone className="h-4 w-4 text-[#FF4FA3]" />
                         {featuredConfirmed.contactNumbers.join(' / ')}
@@ -510,7 +471,7 @@ export function HomePage() {
         <SectionHeader
           eyebrow="Simple Experience"
           title="How Festic Works"
-          description="Built for fast local event discovery and effortless pass previews."
+          description="Built for fast local event discovery and direct pass enquiries."
           align="center"
           className="mb-8 sm:mb-12"
         />
@@ -526,14 +487,14 @@ export function HomePage() {
             {
               step: '02',
               icon: Ticket,
-              title: 'Preview Pass Selection',
-              body: 'Select your pass option or contact the event desk directly using the listed organiser numbers.',
+              title: 'Explore Pass Options',
+              body: 'Compare available pass tiers, inclusions, and official counter locations for each event.',
             },
             {
               step: '03',
               icon: QrCode,
-              title: 'View Your Digital Pass',
-              body: 'Keep your generated demo pass and QR preview accessible inside My Tickets.',
+              title: 'Connect & Book Direct',
+              body: 'Reach out directly on the listed organiser helpline numbers or visit official ticket counters.',
             },
           ].map((item) => {
             const Icon = item.icon
@@ -630,55 +591,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. DIGITAL TICKET PREVIEW */}
-      {featuredConfirmed && sampleTicketPreview && (
-        <section className="container py-10 sm:py-20">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-            <div className="space-y-4 sm:space-y-5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF4FA3]">
-                Interactive Pass Preview
-              </p>
-              <h2 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-4xl">
-                Digital Ticket Preview
-              </h2>
-              <p className="text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
-                Preview how Festic renders a digital pass for{' '}
-                <strong className="text-white">{featuredConfirmed.name}</strong>.
-                Switch pass options below to update the preview QR.
-              </p>
-
-              <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-                {featuredConfirmed.ticketCategories.map((tier, idx) => (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    onClick={() => setPreviewTierIdx(idx)}
-                    className={cn(
-                      'min-h-[40px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all',
-                      previewTierIdx === idx
-                        ? 'border-[#FF4FA3]/70 bg-[#FF4FA3]/15 text-white'
-                        : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:text-white',
-                    )}
-                  >
-                    {tier.name}
-                  </button>
-                ))}
-              </div>
-
-              <div className="pt-1">
-                <Button variant="outline" className="w-full sm:w-auto" asChild>
-                  <Link to="/my-tickets">Open My Tickets</Link>
-                </Button>
-              </div>
-            </div>
-
-            <DigitalTicketCard booking={sampleTicketPreview} compact />
-          </div>
-        </section>
-      )}
-
-      {/* 11. FINAL CTA */}
-      <section className="container pt-2 pb-4 sm:pt-4 sm:pb-8">
+      {/* 10. FINAL CTA */}
+      <section className="container pt-6 pb-4 sm:pt-10 sm:pb-8">
         <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#101020] px-5 py-10 text-center sm:rounded-3xl sm:px-12 sm:py-14">
           <div
             aria-hidden="true"

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
@@ -16,10 +16,6 @@ export function Footer() {
               Your City. Your Events. Your Festic. Connecting Alwar with live
               celebrations, concerts, DJ nights, and local event ticketing.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#101020] px-3 py-2 text-xs text-[#A5A3B5]">
-              <ShieldCheck className="h-4 w-4 text-[#7546FF]" />
-              <span>Frontend web application • Browser session storage</span>
-            </div>
           </div>
 
           {/* Categories */}
@@ -90,10 +86,6 @@ export function Footer() {
                 Fruits (Nangli Circle), Alwar.
               </p>
             </div>
-            <p className="rounded-xl border border-amber-400/20 bg-amber-500/5 p-3 text-xs leading-relaxed text-amber-200/85">
-              Frontend Demo Notice: Online checkout and real payment gateways
-              are not connected. Pass previews generated here are local only.
-            </p>
           </div>
         </div>
 
@@ -103,8 +95,8 @@ export function Footer() {
             <Link to="/events" className="hover:text-white">
               Discover
             </Link>
-            <Link to="/my-tickets" className="hover:text-white">
-              My Tickets
+            <Link to="/categories" className="hover:text-white">
+              Categories
             </Link>
             <Link to="/sell-tickets" className="hover:text-white">
               Organisers

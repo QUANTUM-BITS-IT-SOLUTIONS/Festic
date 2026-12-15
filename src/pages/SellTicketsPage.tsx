@@ -8,7 +8,6 @@ import {
   BarChart3,
   CheckCircle2,
   QrCode,
-  ShieldAlert,
   Sparkles,
   Ticket,
   Users,
@@ -92,7 +91,7 @@ export function SellTicketsPage() {
             </p>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:justify-center">
               <Button size="lg" className="w-full sm:w-auto" asChild>
-                <a href="#organiser-demo-form">
+                <a href="#organiser-form">
                   Submit Event Brief
                   <ArrowRight className="h-4 w-4" />
                 </a>
@@ -152,7 +151,7 @@ export function SellTicketsPage() {
         </div>
       </section>
 
-      <section id="organiser-demo-form" className="container pt-2 sm:pt-4">
+      <section id="organiser-form" className="container pt-2 sm:pt-4">
         <div className="grid gap-8 rounded-2xl border border-white/12 bg-[#101020]/90 p-4 sm:gap-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
             <Badge variant="default">Organiser Onboarding</Badge>
@@ -160,8 +159,8 @@ export function SellTicketsPage() {
               Pitch Your Upcoming Event
             </h2>
             <p className="text-sm leading-relaxed text-[#A5A3B5]">
-              Submit your event draft below. Because this is a frontend-only
-              website, submissions are stored locally in your browser.
+              Submit your event draft below to get your venue, posters, and
+              pass details listed on Festic.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -179,27 +178,18 @@ export function SellTicketsPage() {
                 </div>
               ))}
             </div>
-
-            <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/25 bg-amber-500/10 p-4 text-xs text-amber-100">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-              <span>
-                Frontend-only form: submissions are saved to your browser’s
-                localStorage.
-              </span>
-            </div>
           </div>
 
           {submittedPreview ? (
             <div className="flex flex-col justify-center space-y-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-6 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
               <h3 className="font-display text-2xl font-bold text-white">
-                Event Brief Saved Locally
+                Event Brief Received
               </h3>
               <p className="text-sm text-[#DFDCEB]">
                 Thanks, <strong>{submittedPreview.organiserName}</strong>! Your
                 brief for <strong>{submittedPreview.eventTitle}</strong> (
-                {submittedPreview.city}) was saved in browser{' '}
-                <code>localStorage</code>.
+                {submittedPreview.city}) has been recorded.
               </p>
               <div className="pt-2">
                 <Button

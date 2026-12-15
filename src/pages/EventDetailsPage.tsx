@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   BadgeCheck,
@@ -11,10 +11,8 @@ import {
   MapPin,
   Phone,
   Share2,
-  ShieldAlert,
   Sparkles,
   Store,
-  Ticket,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -26,7 +24,6 @@ import { formatINR } from '@/utils/format'
 
 export function EventDetailsPage() {
   const { slug } = useParams<{ slug: string }>()
-  const navigate = useNavigate()
   const { isEventSaved, toggleSaveEvent } = useFestic()
 
   const event = useMemo(() => EVENTS.find((e) => e.slug === slug), [slug])
@@ -184,18 +181,18 @@ export function EventDetailsPage() {
 
               {/* Action Buttons */}
               <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                <Button
-                  size="lg"
-                  className="col-span-2 w-full sm:w-auto"
-                  onClick={() =>
-                    navigate(
-                      `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
-                    )
-                  }
-                >
-                  <Ticket className="h-4 w-4" />
-                  Demo Pass Preview
-                </Button>
+                {event.contactNumbers?.[0] && (
+                  <Button
+                    size="lg"
+                    className="col-span-2 w-full sm:w-auto"
+                    asChild
+                  >
+                    <a href={`tel:${event.contactNumbers[0]}`}>
+                      <Phone className="h-4 w-4" />
+                      Call for Passes ({event.contactNumbers[0]})
+                    </a>
+                  </Button>
+                )}
                 <Button
                   size="lg"
                   variant="outline"
@@ -324,20 +321,6 @@ export function EventDetailsPage() {
                           </span>
                         ))}
                       </div>
-
-                      <div className="mt-4 flex justify-end border-t border-white/10 pt-3">
-                        <Button
-                          size="sm"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            navigate(
-                              `/booking/${event.id}?tier=${encodeURIComponent(tier.id)}`,
-                            )
-                          }}
-                        >
-                          Preview Demo Pass
-                        </Button>
-                      </div>
                     </div>
                   )
                 })}
@@ -433,12 +416,12 @@ export function EventDetailsPage() {
             </Tabs>
           </div>
 
-          {/* Right Sticky Demo Booking Box */}
+          {/* Right Sticky Pass & Enquiry Box */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="space-y-5 rounded-3xl border border-white/15 bg-[#101020] p-6 shadow-2xl">
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#A5A3B5]">
-                  Selected Option
+                  Pass Option
                 </p>
                 <p className="font-display text-lg font-bold text-white">
                   {activeTier.name}
@@ -468,17 +451,14 @@ export function EventDetailsPage() {
                 ))}
               </div>
 
-              <Button
-                size="lg"
-                className="w-full"
-                onClick={() =>
-                  navigate(
-                    `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
-                  )
-                }
-              >
-                Continue to Demo Pass Preview
-              </Button>
+              {event.contactNumbers?.[0] && (
+                <Button size="lg" className="w-full" asChild>
+                  <a href={`tel:${event.contactNumbers[0]}`}>
+                    <Phone className="h-4 w-4" />
+                    Call Organiser Desk
+                  </a>
+                </Button>
+              )}
 
               {event.contactNumbers && (
                 <div className="rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
@@ -489,14 +469,6 @@ export function EventDetailsPage() {
                   </p>
                 </div>
               )}
-
-              <div className="flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-500/10 p-3 text-xs text-amber-200">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  Online payment is not enabled in this frontend build. Demo
-                  passes generated here are preview-only.
-                </span>
-              </div>
             </div>
           </aside>
         </div>
@@ -515,18 +487,23 @@ export function EventDetailsPage() {
                 : activeTier.priceLabel || 'Pass Enquiry'}
             </p>
           </div>
-          <Button
-            size="sm"
-            className="h-10 shrink-0 px-4"
-            onClick={() =>
-              navigate(
-                `/booking/${event.id}?tier=${encodeURIComponent(activeTier.id)}`,
-              )
-            }
-          >
-            <Ticket className="h-4 w-4" />
-            Get Demo Pass
-          </Button>
+          {event.contactNumbers?.[0] ? (
+            <Button size="sm" className="h-10 shrink-0 px-4" asChild>
+              <a href={`tel:${event.contactNumbers[0]}`}>
+                <Phone className="h-4 w-4" />
+                Call to Book
+              </a>
+            </Button>
+          ) : (
+            <Button
+              size="sm"
+              className="h-10 shrink-0 px-4"
+              onClick={() => toggleSaveEvent(event.id)}
+            >
+              <Heart className={cn('h-4 w-4', saved && 'fill-current')} />
+              {saved ? 'Saved' : 'Save Event'}
+            </Button>
+          )}
         </div>
       </div>
     </div>
