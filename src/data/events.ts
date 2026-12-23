@@ -2,6 +2,75 @@ import type { FesticEvent } from '@/types'
 
 export const EVENTS: FesticEvent[] = [
   {
+    id: 'evt-merry-christmas-flamingoo-2026',
+    name: 'Merry Christmas — Flamingoo',
+    slug: 'merry-christmas-flamingoo',
+    tagline:
+      'Organised by NIKK and managed by Kukreja Events at Hotel Flamingoo, 200 ft Road, Alwar.',
+    description:
+      'Celebrate Christmas evening at Hotel Flamingoo, 200 ft Road, Alwar. Organised by NIKK and managed by Kukreja Events, this curated festive celebration runs on Friday, 25 December 2026 from 6:30 PM to 10:00 PM. Please note that entry is valid strictly with an online scanner pass verified at the venue gate.',
+    category: 'Clubbing',
+    posterImage: '/assets/events/merry-christmas-flamingoo-poster.jpg',
+    galleryImages: ['/assets/events/merry-christmas-flamingoo-poster.jpg'],
+    date: '2026-12-25',
+    displayDate: 'Fri, 25 Dec 2026',
+    time: '6:30 PM – 10:00 PM',
+    venue: 'Hotel Flamingoo, 200 ft Road, Alwar',
+    venueAddress: 'Hotel Flamingoo, 200 ft Road, Alwar, Rajasthan',
+    city: 'Alwar',
+    citySlug: 'alwar',
+    state: 'Rajasthan',
+    ticketPrice: null,
+    priceSummaryLabel: 'Online Scanner Entry',
+    ticketCategories: [
+      {
+        id: 'tier-flamingoo-entry',
+        name: 'Reservation & Online Scanner Pass',
+        description:
+          'Official entry pass for Merry Christmas at Hotel Flamingoo, 200 ft Road, Alwar. Valid only upon online scanner verification at the gate.',
+        price: null,
+        priceLabel: 'Call for Reservations',
+        perks: [
+          'Party schedule: 6:30 PM – 10:00 PM (25 Dec 2026)',
+          'Mandatory online scanner verification for gate entry',
+          'Organised by NIKK • Managed by Kukreja Events',
+        ],
+        maxPerOrder: 6,
+      },
+    ],
+    organiser: {
+      id: 'org-nikk',
+      name: 'NIKK',
+      verified: true,
+      tagline: 'Organising Merry Christmas — Flamingoo in Alwar.',
+      managedBy: 'Kukreja Events',
+      ticketingPartner: 'Festic',
+      city: 'Alwar',
+    },
+    eventHighlights: [
+      'Christmas Evening Celebration — Friday, 25 December 2026',
+      'Official Party Timing — 6:30 PM to 10:00 PM',
+      'Venue — Hotel Flamingoo, 200 ft Road, Alwar',
+      'Online Scanner Entry Only — Required at venue check-in',
+      'Organised by NIKK',
+      'Managed by Kukreja Events',
+    ],
+    entryPolicy:
+      'Entry is only valid with an online scanner pass. Please keep your verified online scanner ready at the venue entrance for smooth check-in.',
+    onlineScannerOnly: true,
+    contactNumbers: ['9664326419'],
+    featured: true,
+    tags: [
+      'Merry Christmas',
+      'Flamingoo',
+      'Hotel Flamingoo',
+      'NIKK',
+      'Kukreja Events',
+      'Online Scanner Entry',
+      'Alwar',
+    ],
+  },
+  {
     id: 'evt-filmy-club-nye-2026',
     name: 'The Filmy Club — Bollywood New Year Party',
     slug: 'the-filmy-club-new-years-eve',

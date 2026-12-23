@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Calendar, CheckCircle2, Heart, MapPin } from 'lucide-react'
+import { Calendar, CheckCircle2, Heart, MapPin, QrCode } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { useFestic } from '@/hooks/useFestic'
@@ -99,6 +99,13 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
           <span className="truncate">{event.venue}</span>
         </div>
+
+        {event.onlineScannerOnly && (
+          <div className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#7546FF]/35 bg-[#7546FF]/12 px-2.5 py-1 text-[11px] font-medium text-[#DFD2FF]">
+            <QrCode className="h-3 w-3 shrink-0 text-[#FF4FA3]" />
+            <span>Online Scanner Entry Only</span>
+          </div>
+        )}
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3.5">
           <div className="min-w-0 space-y-0.5">

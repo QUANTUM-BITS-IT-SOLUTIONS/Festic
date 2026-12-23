@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
   BarChart3,
@@ -44,6 +44,7 @@ const CATEGORY_ICON_MAP: Record<
 
 const UPCOMING_TABS = [
   'All Events',
+  'Clubbing',
   'Bollywood Parties',
   'DJ Nights',
   'Concerts',
@@ -54,7 +55,9 @@ export function HomePage() {
   const [activeTab, setActiveTab] =
     useState<(typeof UPCOMING_TABS)[number]>('All Events')
 
-  const featuredConfirmed = EVENTS[0]
+  const featuredWorks = useMemo(() => EVENTS.filter((e) => e.featured), [])
+  const [heroEventIdx, setHeroEventIdx] = useState(0)
+  const heroEvent = featuredWorks[heroEventIdx] ?? EVENTS[0]
 
   const upcomingEvents = useMemo(() => {
     if (activeTab === 'All Events') return EVENTS
@@ -68,150 +71,287 @@ export function HomePage() {
 
   return (
     <div className="pb-10 sm:pb-16">
-      {/* 2. CINEMATIC HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-white/10 pt-6 pb-10 sm:pt-14 sm:pb-24">
+      {/* 2. PROFESSIONAL TRUST-FIRST HERO SECTION */}
+      <section className="relative overflow-hidden border-b border-white/10 pt-7 pb-10 sm:pt-14 sm:pb-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 ambient-grid opacity-55"
+          className="pointer-events-none absolute inset-0 ambient-grid opacity-45"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#7546FF]/25 blur-[130px]"
+          className="pointer-events-none absolute -left-32 top-8 h-96 w-96 rounded-full bg-[#7546FF]/20 blur-[140px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#FF4FA3]/20 blur-[130px]"
+          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#FF4FA3]/15 blur-[140px]"
         />
 
         <div className="container relative">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-            {/* Left Copy */}
+          <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            {/* Left Copy & Credibility Signals */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
               className="space-y-5 sm:space-y-6"
             >
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#7546FF]/35 bg-[#101020]/90 px-3 py-1.5 text-[11px] font-medium text-[#E0D3FF] sm:px-3.5 sm:text-xs">
-                <span className="h-2 w-2 rounded-full bg-[#FF4FA3] animate-pulse" />
-                <span>Now Live in Alwar, Rajasthan</span>
-                <span className="hidden text-white/30 sm:inline">•</span>
-                <span className="hidden text-[#FF9ECE] sm:inline">Official Ticketing Partner</span>
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/12 bg-[#101020]/90 px-3.5 py-1.5 text-[11px] font-medium text-[#E0D3FF] backdrop-blur-md sm:text-xs">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                <span>Official Event Discovery &amp; Ticketing</span>
+                <span className="text-white/25">•</span>
+                <span className="text-[#C7C4D6]">Alwar, Rajasthan</span>
               </div>
 
-              <h1 className="font-display text-[2.25rem] font-extrabold leading-[1.12] tracking-normal text-white sm:text-5xl lg:text-[3.5rem]">
-                Your City. <br />
-                Your Events. <br />
+              <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                Verified Events. <br />
+                Seamless Entry. <br />
                 <span className="text-neon-gradient">Your Festic.</span>
               </h1>
 
               <p className="max-w-xl text-sm leading-relaxed text-[#A5A3B5] sm:text-lg">
-                Discover live celebrations, DJ nights, concerts, and New Year
-                parties in Alwar—starting with The Filmy Club Bollywood New Year
-                Party at Hotel Saroop Vilas.
+                Your trusted platform for live celebrations, venue schedules,
+                official passes, and online scanner check-ins across Alwar—built
+                for guests who want reliable details and organisers who run
+                serious events.
               </p>
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Button size="lg" className="w-full sm:w-auto" asChild>
                   <Link to="/events">
-                    Discover Events
+                    Explore Events
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
-                {featuredConfirmed && (
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
-                    <Link to={`/events/${featuredConfirmed.slug}`}>
-                      The Filmy Club NYE
-                    </Link>
-                  </Button>
-                )}
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                  asChild
+                >
+                  <a href="#our-works">View Our Works</a>
+                </Button>
+                <Link
+                  to="/sell-tickets"
+                  className="inline-flex items-center justify-center gap-1 px-1 py-2 text-xs font-semibold text-[#D6C5FF] transition-colors hover:text-white sm:justify-start sm:text-sm"
+                >
+                  Host an event
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
 
-              {/* Real Event Metadata Highlights */}
-              {featuredConfirmed && (
-                <div className="grid max-w-lg grid-cols-3 gap-2.5 border-t border-white/10 pt-5 sm:gap-5 sm:pt-6">
-                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                    <p className="font-display text-sm font-bold leading-snug text-white sm:text-xl">
-                      31 Dec 2026
-                    </p>
-                    <p className="text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
-                      7:00 PM onwards
-                    </p>
+              {/* Trust & Reliability Pillars */}
+              <div className="grid max-w-xl grid-cols-1 gap-2.5 border-t border-white/10 pt-5 sm:grid-cols-3 sm:gap-4 sm:pt-6">
+                <div className="flex items-start gap-2.5 sm:flex-col sm:gap-1.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-500/10 text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
                   </div>
-                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                    <p className="font-display text-sm font-bold leading-snug text-white sm:text-xl">
-                      Alwar
+                  <div>
+                    <p className="font-display text-sm font-bold leading-snug text-white">
+                      Verified Listings
                     </p>
-                    <p className="truncate text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
-                      Hotel Saroop Vilas
-                    </p>
-                  </div>
-                  <div className="min-w-0 space-y-0.5 sm:space-y-1">
-                    <p className="truncate font-display text-sm font-bold leading-snug text-white sm:text-xl">
-                      Nareva Events
-                    </p>
-                    <p className="text-[11px] leading-normal text-[#A5A3B5] sm:text-xs">
-                      Confirmed listing
+                    <p className="text-[11px] leading-snug text-[#A5A3B5]">
+                      Confirmed venues, timings &amp; organiser credits
                     </p>
                   </div>
                 </div>
-              )}
+                <div className="flex items-start gap-2.5 sm:flex-col sm:gap-1.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#7546FF]/35 bg-[#7546FF]/15 text-[#D6C5FF]">
+                    <QrCode className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="font-display text-sm font-bold leading-snug text-white">
+                      Online Scanner Ready
+                    </p>
+                    <p className="text-[11px] leading-snug text-[#A5A3B5]">
+                      Clear digital check-in &amp; counter entry rules
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5 sm:flex-col sm:gap-1.5">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#FF4FA3]/30 bg-[#FF4FA3]/10 text-[#FF9ECE]">
+                    <Phone className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="font-display text-sm font-bold leading-snug text-white">
+                      Direct Helpdesk
+                    </p>
+                    <p className="text-[11px] leading-snug text-[#A5A3B5]">
+                      Official reservation &amp; counter contacts
+                    </p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Right: Hero Featured Poster Spotlight */}
-            {featuredConfirmed && (
+            {/* Right: Interactive Confirmed Events Desk */}
+            {heroEvent && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="relative mx-auto w-full max-w-md lg:ml-auto"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08 }}
+                className="relative mx-auto w-full max-w-xl lg:ml-auto"
               >
-                <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-[#7546FF]/50 via-[#FF4FA3]/40 to-transparent blur-xl opacity-75" />
-                <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[#101020] p-3.5 shadow-2xl">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#080812]">
-                    <img
-                      src={featuredConfirmed.posterImage}
-                      alt={featuredConfirmed.name}
-                      className="h-full w-full object-cover object-top"
-                    />
-                    <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-                      <Badge variant="confirmed" className="backdrop-blur-md">
-                        <CheckCircle2 className="h-3 w-3" />
-                        Confirmed Event
-                      </Badge>
-                      <Badge variant="neon">31 Dec 2026</Badge>
+                <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-[#7546FF]/35 via-[#FF4FA3]/25 to-transparent blur-2xl opacity-70" />
+                <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[#0D0D1C]/95 shadow-2xl backdrop-blur-xl">
+                  {/* Desk Header */}
+                  <div className="flex items-center justify-between border-b border-white/10 bg-[#121226]/80 px-4 py-3 sm:px-5">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#E6E3F2]">
+                        Active Lineup • Alwar
+                      </span>
                     </div>
+                    <Badge variant="outline" className="text-[10px]">
+                      {featuredWorks.length} Confirmed
+                    </Badge>
                   </div>
 
-                  <div className="mt-3.5 space-y-2.5 px-1.5 pb-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs leading-normal text-[#C8C5D6]">
-                      <Calendar className="h-3.5 w-3.5 text-[#FF4FA3]" />
-                      <span>{featuredConfirmed.displayDate}</span>
-                      <span>•</span>
-                      <span>{featuredConfirmed.time}</span>
-                    </div>
-                    <h2 className="font-display text-xl font-bold leading-snug text-white">
-                      {featuredConfirmed.name}
-                    </h2>
-                    <p className="flex items-center gap-1.5 text-xs leading-normal text-[#A5A3B5]">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
-                      <span>{featuredConfirmed.venue}</span>
-                    </p>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                      <div>
-                        <span className="text-[11px] uppercase tracking-wider text-[#A5A3B5]">
-                          Tickets
-                        </span>
-                        <p className="font-display text-sm font-bold leading-tight text-white">
-                          {featuredConfirmed.priceSummaryLabel}
-                        </p>
-                      </div>
-                      <Button size="sm" asChild>
-                        <Link to={`/events/${featuredConfirmed.slug}`}>
-                          View Event
+                  {/* Active Event Structured Preview */}
+                  <div className="p-4 sm:p-5">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={heroEvent.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2 }}
+                        className="grid gap-4 sm:grid-cols-[148px_1fr] sm:items-start"
+                      >
+                        <Link
+                          to={`/events/${heroEvent.slug}`}
+                          className="group relative mx-auto w-full max-w-[200px] overflow-hidden rounded-2xl border border-white/12 bg-[#080812] sm:mx-0 sm:max-w-none"
+                        >
+                          <img
+                            src={heroEvent.posterImage}
+                            alt={heroEvent.name}
+                            className="aspect-[3/4] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
                         </Link>
-                      </Button>
-                    </div>
+
+                        <div className="flex min-w-0 flex-col space-y-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <Badge variant="confirmed" className="text-[10px]">
+                              <CheckCircle2 className="h-3 w-3" />
+                              Confirmed
+                            </Badge>
+                            <Badge variant="default" className="text-[10px]">
+                              {heroEvent.category}
+                            </Badge>
+                          </div>
+
+                          <div>
+                            <h2 className="font-display text-lg font-bold leading-snug text-white sm:text-xl">
+                              {heroEvent.name}
+                            </h2>
+                            <p className="mt-1 text-xs leading-relaxed text-[#A5A3B5]">
+                              Organised by{' '}
+                              <span className="font-medium text-[#E6E3F2]">
+                                {heroEvent.organiser.name}
+                              </span>
+                              {heroEvent.organiser.managedBy
+                                ? ` • Managed by ${heroEvent.organiser.managedBy}`
+                                : heroEvent.organiser.prManagedBy
+                                  ? ` • PR by ${heroEvent.organiser.prManagedBy}`
+                                  : ''}
+                            </p>
+                          </div>
+
+                          <div className="space-y-1.5 rounded-xl border border-white/10 bg-[#080812]/70 p-3 text-xs text-[#D5D2E3]">
+                            <p className="flex items-center gap-2">
+                              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
+                              <span>
+                                {heroEvent.displayDate} • {heroEvent.time}
+                              </span>
+                            </p>
+                            <p className="flex items-start gap-2">
+                              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
+                              <span>{heroEvent.venue}</span>
+                            </p>
+                          </div>
+
+                          {heroEvent.onlineScannerOnly ? (
+                            <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#FF4FA3]/35 bg-[#FF4FA3]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#FFE0EF]">
+                              <QrCode className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
+                              <span>Entry valid only with online scanner</span>
+                            </div>
+                          ) : (
+                            heroEvent.offlineCounters &&
+                            heroEvent.offlineCounters.length > 0 && (
+                              <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-medium text-[#DCD9EA]">
+                                <Store className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
+                                <span>
+                                  Counters:{' '}
+                                  {heroEvent.offlineCounters
+                                    .map((c) => c.name)
+                                    .join(' & ')}
+                                </span>
+                              </div>
+                            )
+                          )}
+
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <Button size="sm" asChild>
+                              <Link to={`/events/${heroEvent.slug}`}>
+                                View Details
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </Link>
+                            </Button>
+                            {heroEvent.contactNumbers?.[0] && (
+                              <Button size="sm" variant="outline" asChild>
+                                <a href={`tel:${heroEvent.contactNumbers[0]}`}>
+                                  <Phone className="h-3.5 w-3.5 text-[#FF4FA3]" />
+                                  {heroEvent.contactNumbers[0]}
+                                </a>
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    {/* Confirmed Events Switcher */}
+                    {featuredWorks.length > 1 && (
+                      <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A5A3B5]">
+                          Switch Confirmed Event
+                        </p>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {featuredWorks.map((item, idx) => {
+                            const isActive = idx === heroEventIdx
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => setHeroEventIdx(idx)}
+                                className={cn(
+                                  'flex items-center gap-2.5 rounded-xl border p-2 text-left transition-all',
+                                  isActive
+                                    ? 'border-[#7546FF]/70 bg-[#7546FF]/15 text-white shadow-[0_0_24px_-12px_rgba(117,70,255,0.8)]'
+                                    : 'border-white/10 bg-[#080812]/60 text-[#A5A3B5] hover:border-white/25 hover:text-white',
+                                )}
+                              >
+                                <img
+                                  src={item.posterImage}
+                                  alt={item.name}
+                                  className="h-11 w-9 shrink-0 rounded-lg border border-white/10 object-cover object-top"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-xs font-semibold text-white">
+                                    {item.name}
+                                  </p>
+                                  <p className="truncate text-[10px] text-[#A5A3B5]">
+                                    {item.displayDate.replace(/^[^,]+,\s*/, '')} •{' '}
+                                    {item.onlineScannerOnly
+                                      ? 'Online Scanner'
+                                      : item.city}
+                                  </p>
+                                </div>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -219,127 +359,229 @@ export function HomePage() {
           </div>
 
           {/* 3. EVENT SEARCH INTERFACE */}
-          <div className="mt-8 sm:mt-14">
+          <div className="mt-8 sm:mt-12">
             <EventSearchBar />
           </div>
         </div>
       </section>
 
-      {/* 4. FEATURED EVENT SECTION (THE FILMY CLUB NYE) */}
-      {featuredConfirmed && (
-        <section className="container py-10 sm:py-20">
+      {/* 4. OUR WORKS — FEATURED ALWAR SHOWCASE */}
+      {featuredWorks.length > 0 && (
+        <section id="our-works" className="container scroll-mt-24 py-10 sm:py-20">
           <SectionHeader
-            eyebrow="Confirmed Alwar Event"
-            title="The Filmy Club — Bollywood New Year Party"
-            description="Presented by Nareva Events & Co. (PR managed by Soundwave Entertainment) with Festic as official ticketing partner."
-            actionLabel="Full Event Page"
-            actionTo={`/events/${featuredConfirmed.slug}`}
+            eyebrow="Our Works • Confirmed Alwar Events"
+            title="Featured Events & Collaborations"
+            description="Official events powered, managed, and showcased on Festic across Alwar, Rajasthan."
+            actionLabel="View All Events"
+            actionTo="/events"
             className="mb-6 sm:mb-8"
           />
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#131328] via-[#101020] to-[#1A102B] p-4 sm:rounded-3xl sm:p-8 lg:p-10">
-            <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[#FF4FA3]/15 blur-[110px]" />
-            <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-              <div className="grid gap-3">
-                <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#080812]">
-                  <img
-                    src={featuredConfirmed.posterImage}
-                    alt={featuredConfirmed.name}
-                    className="w-full object-contain"
+          <div className="space-y-6 sm:space-y-8">
+            {featuredWorks.map((work, workIdx) => {
+              const isReversed = workIdx % 2 === 1
+              return (
+                <div
+                  key={work.id}
+                  className="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#131328] via-[#101020] to-[#1A102B] p-4 sm:rounded-3xl sm:p-8 lg:p-10"
+                >
+                  <div
+                    className={cn(
+                      'pointer-events-none absolute top-0 h-72 w-72 rounded-full blur-[110px]',
+                      isReversed
+                        ? 'left-0 bg-[#7546FF]/15'
+                        : 'right-0 bg-[#FF4FA3]/15',
+                    )}
                   />
-                </div>
-                {featuredConfirmed.galleryImages?.[1] && (
-                  <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 p-2.5">
-                    <img
-                      src={featuredConfirmed.galleryImages[1]}
-                      alt="The Filmy Club Hindi & Counter Info Poster"
-                      className="h-16 w-16 shrink-0 rounded-xl border border-white/10 object-cover"
-                    />
-                    <div className="min-w-0 text-xs">
-                      <p className="font-semibold text-white">
-                        Official Counter &amp; Hindi Poster Included
-                      </p>
-                      <p className="mt-0.5 text-[#A5A3B5] leading-snug">
-                        Switch between both official posters on the event
-                        details page.
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Badge variant="confirmed">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Confirmed Event
-                  </Badge>
-                  <Badge variant="pink">{featuredConfirmed.category}</Badge>
-                  {featuredConfirmed.dressCode && (
-                    <Badge variant="outline">{featuredConfirmed.dressCode}</Badge>
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
-                    {featuredConfirmed.name}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
-                    {featuredConfirmed.description}
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {featuredConfirmed.eventHighlights.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#080812]/60 p-3 text-xs leading-relaxed text-[#DFDCEB]"
-                    >
-                      <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4FA3]" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Real Offline Ticket Counters & Contact from Poster */}
-                {(featuredConfirmed.offlineCounters ||
-                  featuredConfirmed.contactNumbers) && (
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {featuredConfirmed.offlineCounters?.map((counter) => (
-                      <div
-                        key={counter.name}
-                        className="rounded-2xl border border-white/10 bg-[#080812]/75 p-4"
-                      >
-                        <div className="flex items-center gap-2 text-xs font-semibold text-[#D6C5FF]">
-                          <Store className="h-4 w-4 text-[#FF4FA3]" />
-                          <span>Ticket Counter: {counter.name}</span>
+                  <div className="relative grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+                    <div className={cn('grid gap-3', isReversed && 'lg:order-2')}>
+                      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#080812]">
+                        <img
+                          src={work.posterImage}
+                          alt={work.name}
+                          loading="lazy"
+                          className="max-h-[540px] w-full object-contain"
+                        />
+                      </div>
+                      {work.galleryImages?.[1] && (
+                        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 p-2.5">
+                          <img
+                            src={work.galleryImages[1]}
+                            alt={`${work.name} alternate official poster`}
+                            className="h-16 w-16 shrink-0 rounded-xl border border-white/10 object-cover"
+                          />
+                          <div className="min-w-0 text-xs">
+                            <p className="font-semibold text-white">
+                              Official Counter &amp; Hindi Poster Included
+                            </p>
+                            <p className="mt-0.5 leading-snug text-[#A5A3B5]">
+                              Switch between both official posters on the event
+                              details page.
+                            </p>
+                          </div>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#A5A3B5]">
-                          {counter.location}
+                      )}
+                    </div>
+
+                    <div className={cn('space-y-5 sm:space-y-6', isReversed && 'lg:order-1')}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="confirmed">
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          Confirmed Event
+                        </Badge>
+                        <Badge variant="pink">{work.category}</Badge>
+                        {work.onlineScannerOnly && (
+                          <Badge variant="default">
+                            <QrCode className="h-3.5 w-3.5" />
+                            Online Scanner Only
+                          </Badge>
+                        )}
+                        {work.dressCode && (
+                          <Badge variant="outline">{work.dressCode}</Badge>
+                        )}
+                      </div>
+
+                      <div>
+                        <h3 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+                          {work.name}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
+                          {work.description}
                         </p>
                       </div>
-                    ))}
-                  </div>
-                )}
 
-                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <Button size="lg" className="w-full sm:w-auto" asChild>
-                    <Link to={`/events/${featuredConfirmed.slug}`}>
-                      View Posters &amp; Details
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  {featuredConfirmed.contactNumbers?.[0] && (
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
-                      <a href={`tel:${featuredConfirmed.contactNumbers[0]}`}>
-                        <Phone className="h-4 w-4 text-[#FF4FA3]" />
-                        {featuredConfirmed.contactNumbers.join(' / ')}
-                      </a>
-                    </Button>
-                  )}
+                      {/* Key Event Specs */}
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-xl border border-white/10 bg-[#080812]/65 p-3.5">
+                          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A5A3B5]">
+                            <Calendar className="h-3.5 w-3.5 text-[#FF4FA3]" />
+                            <span>Date &amp; Party Time</span>
+                          </div>
+                          <p className="mt-1 text-sm font-semibold text-white">
+                            {work.displayDate} • {work.time}
+                          </p>
+                        </div>
+                        <div className="rounded-xl border border-white/10 bg-[#080812]/65 p-3.5">
+                          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A5A3B5]">
+                            <MapPin className="h-3.5 w-3.5 text-[#7546FF]" />
+                            <span>Venue</span>
+                          </div>
+                          <p className="mt-1 text-sm font-semibold text-white">
+                            {work.venue}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Organiser / Management Credits */}
+                      <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#C8C5D6]">
+                        <span>
+                          Organised By:{' '}
+                          <strong className="text-white">{work.organiser.name}</strong>
+                        </span>
+                        {work.organiser.managedBy && (
+                          <span>
+                            Managed By:{' '}
+                            <strong className="text-white">
+                              {work.organiser.managedBy}
+                            </strong>
+                          </span>
+                        )}
+                        {work.organiser.prManagedBy && (
+                          <span>
+                            PR Managed By:{' '}
+                            <strong className="text-white">
+                              {work.organiser.prManagedBy}
+                            </strong>
+                          </span>
+                        )}
+                        {work.organiser.ticketingPartner && (
+                          <span>
+                            Ticketing Partner:{' '}
+                            <strong className="text-white">
+                              {work.organiser.ticketingPartner}
+                            </strong>
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Online Scanner Policy Banner */}
+                      {work.entryPolicy && (
+                        <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-[#7546FF]/12 p-4">
+                          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF4FA3]" />
+                          <div className="space-y-0.5">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#EFE8FF]">
+                              Entry Valid Only With Online Scanner
+                            </p>
+                            <p className="text-xs leading-relaxed text-[#D7D2E6]">
+                              {work.entryPolicy}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Highlights */}
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        {work.eventHighlights.slice(0, work.entryPolicy ? 4 : 6).map((item) => (
+                          <div
+                            key={item}
+                            className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#080812]/60 p-3 text-xs leading-relaxed text-[#DFDCEB]"
+                          >
+                            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4FA3]" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Offline Ticket Counters (if applicable) */}
+                      {work.offlineCounters && work.offlineCounters.length > 0 && (
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          {work.offlineCounters.map((counter) => (
+                            <div
+                              key={counter.name}
+                              className="rounded-2xl border border-white/10 bg-[#080812]/75 p-4"
+                            >
+                              <div className="flex items-center gap-2 text-xs font-semibold text-[#D6C5FF]">
+                                <Store className="h-4 w-4 text-[#FF4FA3]" />
+                                <span>Ticket Counter: {counter.name}</span>
+                              </div>
+                              <p className="mt-1 text-xs leading-relaxed text-[#A5A3B5]">
+                                {counter.location}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                        <Button size="lg" className="w-full sm:w-auto" asChild>
+                          <Link to={`/events/${work.slug}`}>
+                            {work.galleryImages && work.galleryImages.length > 1
+                              ? 'View Posters & Details'
+                              : 'View Event Details'}
+                            <ArrowRight className="h-4 w-4" />
+                          </Link>
+                        </Button>
+                        {work.contactNumbers?.[0] && (
+                          <Button
+                            size="lg"
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                            asChild
+                          >
+                            <a href={`tel:${work.contactNumbers[0]}`}>
+                              <Phone className="h-4 w-4 text-[#FF4FA3]" />
+                              {work.onlineScannerOnly
+                                ? `Reservations: ${work.contactNumbers.join(' / ')}`
+                                : work.contactNumbers.join(' / ')}
+                            </a>
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </section>
       )}
@@ -603,12 +845,11 @@ export function HomePage() {
               Your City. Your Events. Your Festic.
             </p>
             <h2 className="font-display text-2xl font-extrabold leading-snug text-white sm:text-5xl">
-              Celebrate New Year’s Eve in Alwar
+              Celebrate This Season in Alwar
             </h2>
             <p className="text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
-              View full details for The Filmy Club — Bollywood New Year Party at
-              Hotel Saroop Vilas, or partner with Festic to list your upcoming
-              event.
+              Explore our featured Christmas &amp; New Year celebrations across
+              Alwar, or partner with Festic to showcase your upcoming event.
             </p>
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3.5">
               <Button size="lg" className="w-full sm:w-auto" asChild>

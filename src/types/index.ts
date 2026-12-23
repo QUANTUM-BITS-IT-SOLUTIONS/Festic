@@ -27,6 +27,7 @@ export interface EventOrganiser {
   verified: boolean
   tagline: string
   prManagedBy?: string
+  managedBy?: string
   ticketingPartner?: string
   city: string
 }
@@ -54,6 +55,8 @@ export interface FesticEvent {
   organiser: EventOrganiser
   eventHighlights: string[]
   dressCode?: string
+  entryPolicy?: string
+  onlineScannerOnly?: boolean
   offlineCounters?: OfflineCounter[]
   contactNumbers?: string[]
   featured?: boolean

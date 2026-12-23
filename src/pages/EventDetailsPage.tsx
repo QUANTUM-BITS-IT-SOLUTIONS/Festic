@@ -10,7 +10,9 @@ import {
   Heart,
   MapPin,
   Phone,
+  QrCode,
   Share2,
+  ShieldCheck,
   Sparkles,
   Store,
 } from 'lucide-react'
@@ -139,6 +141,12 @@ export function EventDetailsPage() {
                     Confirmed Event
                   </Badge>
                   <Badge variant="default">{event.category}</Badge>
+                  {event.onlineScannerOnly && (
+                    <Badge variant="pink">
+                      <QrCode className="h-3.5 w-3.5" />
+                      Online Scanner Only
+                    </Badge>
+                  )}
                   {event.dressCode && (
                     <Badge variant="outline">{event.dressCode}</Badge>
                   )}
@@ -189,7 +197,8 @@ export function EventDetailsPage() {
                   >
                     <a href={`tel:${event.contactNumbers[0]}`}>
                       <Phone className="h-4 w-4" />
-                      Call for Passes ({event.contactNumbers[0]})
+                      {event.onlineScannerOnly ? 'Call for Reservations' : 'Call for Passes'} (
+                      {event.contactNumbers[0]})
                     </a>
                   </Button>
                 )}
@@ -236,7 +245,7 @@ export function EventDetailsPage() {
                   Overview &amp; Highlights
                 </TabsTrigger>
                 <TabsTrigger value="tiers" className="px-3 text-xs sm:px-4 sm:text-sm">
-                  Passes &amp; Counters
+                  {event.offlineCounters?.length ? 'Passes & Counters' : 'Passes & Entry'}
                 </TabsTrigger>
                 <TabsTrigger value="venue" className="px-3 text-xs sm:px-4 sm:text-sm">
                   Venue &amp; Organiser
@@ -259,6 +268,22 @@ export function EventDetailsPage() {
                     ))}
                   </div>
                 </div>
+
+                {event.entryPolicy && (
+                  <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-gradient-to-r from-[#7546FF]/15 via-[#101020] to-[#FF4FA3]/10 p-4 sm:p-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080812]/80">
+                      <ShieldCheck className="h-5 w-5 text-[#FF4FA3]" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="font-display text-sm font-bold text-white sm:text-base">
+                        Entry Requirement: Online Scanner Only
+                      </p>
+                      <p className="text-xs leading-relaxed text-[#D5D2E3] sm:text-sm">
+                        {event.entryPolicy}
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
                   <h3 className="font-display text-xl font-bold text-white">
@@ -325,6 +350,20 @@ export function EventDetailsPage() {
                   )
                 })}
 
+                {event.entryPolicy && (
+                  <div className="space-y-3 rounded-2xl border border-[#7546FF]/40 bg-[#101020]/85 p-6">
+                    <div className="flex items-center gap-2.5">
+                      <QrCode className="h-5 w-5 text-[#FF4FA3]" />
+                      <h3 className="font-display text-xl font-bold text-white">
+                        Online Scanner Verification
+                      </h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#D5D2E3]">
+                      {event.entryPolicy}
+                    </p>
+                  </div>
+                )}
+
                 {event.offlineCounters && (
                   <div className="space-y-3 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
                     <h3 className="font-display text-xl font-bold text-white">
@@ -390,6 +429,14 @@ export function EventDetailsPage() {
                       <p className="text-sm text-[#A5A3B5]">
                         {event.organiser.tagline}
                       </p>
+                      {event.organiser.managedBy && (
+                        <p className="text-xs text-[#DCD9EA]">
+                          Managed By:{' '}
+                          <strong className="text-white">
+                            {event.organiser.managedBy}
+                          </strong>
+                        </p>
+                      )}
                       {event.organiser.prManagedBy && (
                         <p className="text-xs text-[#DCD9EA]">
                           PR Managed By:{' '}
@@ -461,12 +508,26 @@ export function EventDetailsPage() {
               )}
 
               {event.contactNumbers && (
-                <div className="rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
-                  <p className="font-semibold text-white">Direct Booking Enquiries</p>
-                  <p className="mt-1">
-                    Call {event.contactNumbers.join(' / ')} or visit Shutter Cafe
-                    (Jail Circle) &amp; Kagzi Dry Fruits (Nangli Circle).
+                <div className="space-y-2 rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
+                  <p className="font-semibold text-white">
+                    {event.onlineScannerOnly
+                      ? 'Reservations & Entry Policy'
+                      : 'Direct Booking Enquiries'}
                   </p>
+                  <p className="leading-relaxed">
+                    Call {event.contactNumbers.join(' / ')}
+                    {event.offlineCounters && event.offlineCounters.length > 0
+                      ? ` or visit ${event.offlineCounters
+                          .map((c) => `${c.name} (${c.location.split(',')[0]})`)
+                          .join(' & ')}.`
+                      : '.'}
+                  </p>
+                  {event.entryPolicy && (
+                    <div className="flex items-start gap-2 rounded-lg border border-[#FF4FA3]/25 bg-[#FF4FA3]/10 px-2.5 py-2 text-[11px] leading-relaxed text-[#FFE3F0]">
+                      <QrCode className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
+                      <span>Entry is valid only with an online scanner.</span>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

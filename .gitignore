@@ -13,15 +13,6 @@ out/
 .env
 .env.local
 .env.*.local
-!.env.example
-
-# Local database (embedded PostgreSQL dev cluster)
-.pgdata/
-.pgdata-*/
-
-# Uploads
-uploads/
-backend/uploads/
 
 # Logs
 logs/
@@ -37,11 +28,3 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 *.swp
-
-# Test coverage
-coverage/
-.nyc_output/
-
-# Prisma
-prisma/*.db
-prisma/*.db-journal

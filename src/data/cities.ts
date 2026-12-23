@@ -7,8 +7,9 @@ export const CITIES: CityInfo[] = [
     state: 'Rajasthan',
     tagline: 'Discover live events and New Year celebrations in Alwar, Rajasthan.',
     active: true,
-    eventCount: 1,
+    eventCount: 2,
     highlightNeighborhoods: [
+      'Hotel Flamingoo (200 ft Road)',
       'Hotel Saroop Vilas',
       'Jail Circle',
       'Nangli Circle',

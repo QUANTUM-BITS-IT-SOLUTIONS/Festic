@@ -58,6 +58,7 @@ export function EventsPage() {
       if (category !== 'all' && event.category !== category) return false
 
       if (dateWindow === 'december' && !event.date.startsWith('2026-12')) return false
+      if (dateWindow === 'christmas' && event.date !== '2026-12-25') return false
       if (dateWindow === 'nye' && event.date !== '2026-12-31') return false
 
       if (q) {
@@ -152,6 +153,7 @@ export function EventsPage() {
             <SelectContent>
               <SelectItem value="all">Any Date</SelectItem>
               <SelectItem value="december">December 2026</SelectItem>
+              <SelectItem value="christmas">Christmas (25 Dec)</SelectItem>
               <SelectItem value="nye">New Year’s Eve (31 Dec)</SelectItem>
             </SelectContent>
           </Select>

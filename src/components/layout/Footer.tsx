@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
+import { EVENTS } from '@/data/events'
 
 export function Footer() {
   return (
@@ -65,26 +66,40 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Real Event Contact Desk from Poster */}
+          {/* Active Event Helpdesks */}
           <div className="col-span-2 space-y-4 lg:col-span-1">
             <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              The Filmy Club Helpdesk
+              Event Helpdesks
             </h4>
-            <div className="space-y-2 text-sm text-[#A5A3B5]">
-              <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[#7546FF]" />
-                <a href="tel:9588960664" className="hover:text-white">
-                  9588960664
-                </a>
-                <span>/</span>
-                <a href="tel:9667158111" className="hover:text-white">
-                  9667158111
-                </a>
-              </p>
-              <p className="text-xs leading-relaxed text-[#A5A3B5]">
-                Offline Counters: Shutter Cafe (Jail Circle) &amp; Kagzi Dry
-                Fruits (Nangli Circle), Alwar.
-              </p>
+            <div className="space-y-3 text-sm text-[#A5A3B5]">
+              {EVENTS.filter((e) => e.contactNumbers?.length).map((event) => (
+                <div key={event.id} className="space-y-1">
+                  <Link
+                    to={`/events/${event.slug}`}
+                    className="block text-xs font-semibold text-white hover:text-[#D9C7FF]"
+                  >
+                    {event.name}
+                  </Link>
+                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
+                    {event.contactNumbers!.map((num, idx) => (
+                      <span key={num} className="inline-flex items-center gap-1.5">
+                        <a href={`tel:${num}`} className="hover:text-white">
+                          {num}
+                        </a>
+                        {idx < event.contactNumbers!.length - 1 && <span>/</span>}
+                      </span>
+                    ))}
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-[#A5A3B5]/85">
+                    {event.onlineScannerOnly
+                      ? 'Online scanner entry only'
+                      : event.offlineCounters && event.offlineCounters.length > 0
+                        ? `Counters: ${event.offlineCounters.map((c) => c.name).join(' & ')}`
+                        : event.venue}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
