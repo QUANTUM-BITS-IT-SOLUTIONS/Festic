@@ -58,7 +58,7 @@ export const EVENTS: FesticEvent[] = [
     entryPolicy:
       'Entry is only valid with an online scanner pass. Please keep your verified online scanner ready at the venue entrance for smooth check-in.',
     onlineScannerOnly: true,
-    contactNumbers: ['9664326419'],
+    contactNumbers: ['9256527738'],['9664326419']
     featured: true,
     tags: [
       'Merry Christmas',
