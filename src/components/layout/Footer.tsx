@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, MapPin} from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
-import { EVENTS } from '@/data/events'
+
 
 export function Footer() {
   return (
