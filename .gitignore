@@ -9,6 +9,11 @@ build/
 out/
 *.tsbuildinfo
 
+# Local dev data / verification artifacts
+.pgdata/
+.pgdata-*/
+.verify/
+
 # Environment
 .env
 .env.local
