@@ -65,43 +65,7 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
-          {/* Active Event Helpdesks */}
-          <div className="col-span-2 space-y-4 lg:col-span-1">
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Event Helpdesks
-            </h4>
-            <div className="space-y-3 text-sm text-[#A5A3B5]">
-              {EVENTS.filter((e) => e.contactNumbers?.length).map((event) => (
-                <div key={event.id} className="space-y-1">
-                  <Link
-                    to={`/events/${event.slug}`}
-                    className="block text-xs font-semibold text-white hover:text-[#D9C7FF]"
-                  >
-                    {event.name}
-                  </Link>
-                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
-                    {event.contactNumbers!.map((num, idx) => (
-                      <span key={num} className="inline-flex items-center gap-1.5">
-                        <a href={`tel:${num}`} className="hover:text-white">
-                          {num}
-                        </a>
-                        {idx < event.contactNumbers!.length - 1 && <span>/</span>}
-                      </span>
-                    ))}
-                  </p>
-                  <p className="text-[11px] leading-relaxed text-[#A5A3B5]/85">
-                    {event.onlineScannerOnly
-                      ? 'Online scanner entry only'
-                      : event.offlineCounters && event.offlineCounters.length > 0
-                        ? `Counters: ${event.offlineCounters.map((c) => c.name).join(' & ')}`
-                        : event.venue}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+         
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A5A3B5] sm:flex-row">
