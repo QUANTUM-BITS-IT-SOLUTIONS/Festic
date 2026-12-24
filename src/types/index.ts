@@ -32,12 +32,20 @@ export interface EventOrganiser {
   city: string
 }
 
+export interface AboutFeature {
+  label: string
+  value: string
+  note?: string
+}
+
 export interface FesticEvent {
   id: string
   name: string
   slug: string
   tagline: string
   description: string
+  aboutIntro?: string
+  aboutFeatures?: AboutFeature[]
   category: EventCategory
   posterImage: string
   galleryImages?: string[]

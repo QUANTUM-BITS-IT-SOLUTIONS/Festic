@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, MapPin } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
-import { EVENTS } from '@/data/events'
 
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#06060E]">
       <div className="container py-10 pb-24 md:py-14">
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr] lg:gap-10">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 space-y-4 lg:col-span-1">
             <BrandLogo variant="full" height={26} />
@@ -65,58 +64,26 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
-          {/* Active Event Helpdesks */}
-          <div className="col-span-2 space-y-4 lg:col-span-1">
-            <h4 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Event Helpdesks
-            </h4>
-            <div className="space-y-3 text-sm text-[#A5A3B5]">
-              {EVENTS.filter((e) => e.contactNumbers?.length).map((event) => (
-                <div key={event.id} className="space-y-1">
-                  <Link
-                    to={`/events/${event.slug}`}
-                    className="block text-xs font-semibold text-white hover:text-[#D9C7FF]"
-                  >
-                    {event.name}
-                  </Link>
-                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#7546FF]" />
-                    {event.contactNumbers!.map((num, idx) => (
-                      <span key={num} className="inline-flex items-center gap-1.5">
-                        <a href={`tel:${num}`} className="hover:text-white">
-                          {num}
-                        </a>
-                        {idx < event.contactNumbers!.length - 1 && <span>/</span>}
-                      </span>
-                    ))}
-                  </p>
-                  <p className="text-[11px] leading-relaxed text-[#A5A3B5]/85">
-                    {event.displayDate} • {event.time}
-                  </p>
-                  <p className="text-[11px] leading-relaxed text-[#A5A3B5]/80">
-                    {event.onlineScannerOnly
-                      ? 'Guest list & online scanner entry'
-                      : event.offlineCounters && event.offlineCounters.length > 0
-                        ? `Counters: ${event.offlineCounters.map((c) => c.name).join(' & ')}`
-                        : event.venue}
-                  </p>
-                  {event.date === '2026-12-25' && (
-                    <Link
-                      to={`/events/${event.slug}#enquiry-form`}
-                      className="inline-flex items-center gap-1 pt-0.5 text-[11px] font-semibold text-[#FF9ECE] transition-colors hover:text-white"
-                    >
-                      Send Enquiry <ArrowUpRight className="h-3 w-3" />
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A5A3B5] sm:flex-row">
-          <p>© {new Date().getFullYear()} Festic. Crafted for Your City.</p>
+          <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:gap-2 sm:text-left">
+            <p>© {new Date().getFullYear()} Festic. Crafted for Your City.</p>
+            <span className="hidden text-white/25 sm:inline" aria-hidden="true">
+              •
+            </span>
+            <p>
+              Designed &amp; developed by{' '}
+              <a
+                href="https://qbitslabs.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#D5C3FF] transition-colors hover:text-white"
+              >
+                qbitslabs.com
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-5">
             <Link to="/events" className="hover:text-white">
               Discover

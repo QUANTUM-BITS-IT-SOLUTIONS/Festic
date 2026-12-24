@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Clock,
   Heart,
+  Info,
   MapPin,
   Maximize2,
   MessageSquareText,
@@ -17,6 +18,7 @@ import {
   QrCode,
   Share2,
   ShieldCheck,
+  Shirt,
   Sparkles,
   Store,
 } from 'lucide-react'
@@ -163,7 +165,7 @@ export function EventDetailsPage() {
             </div>
 
             {/* Event Core Meta */}
-            <div className="flex flex-col justify-between space-y-6">
+            <div className="flex flex-col justify-start space-y-5 lg:pt-2">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="confirmed">
@@ -297,19 +299,205 @@ export function EventDetailsPage() {
               </TabsList>
 
               <TabsContent value="overview" className="space-y-5 sm:space-y-6">
-                <div className="space-y-3.5 rounded-2xl border border-white/10 bg-[#101020]/80 p-4 sm:space-y-4 sm:p-6">
-                  <h2 className="font-display text-2xl font-bold text-white">
-                    About This Event
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#C9C6D8] sm:text-base">
-                    {event.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {event.tags.map((tag) => (
-                      <Badge key={tag} variant="outline">
-                        #{tag}
-                      </Badge>
-                    ))}
+                <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D0D1B] shadow-2xl">
+                  {/* Ambient Header Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#7546FF]/20 blur-3xl"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[#FF4FA3]/15 blur-3xl"
+                  />
+
+                  {/* Header */}
+                  <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6 sm:py-5">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#7546FF]/40 bg-gradient-to-br from-[#7546FF]/25 to-[#FF4FA3]/20">
+                        <Info className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                          About This Event
+                        </h2>
+                        <p className="text-xs text-[#A5A3B5]">
+                          Snapshot of the vibe, access &amp; essentials
+                        </p>
+                      </div>
+                    </div>
+                    <Badge variant="outline" className="border-white/15 bg-white/[0.04] text-[#E4DFEE]">
+                      {event.category}
+                    </Badge>
+                  </div>
+
+                  <div className="relative space-y-5 p-5 sm:p-6">
+                    {/* Punchy Editorial Lead (no wall of text) */}
+                    <div className="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] py-3.5 pl-5 pr-4 sm:py-4">
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-3 left-2 w-[3px] rounded-full bg-gradient-to-b from-[#7546FF] via-[#B44CFF] to-[#FF4FA3]"
+                      />
+                      <p className="font-display text-[15px] font-medium leading-relaxed text-[#F1EFFA] sm:text-base">
+                        {event.aboutIntro || event.tagline}
+                      </p>
+                    </div>
+
+                    {/* Creative Bento Grid */}
+                    {event.aboutFeatures && event.aboutFeatures.length > 0 && (
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                        {event.aboutFeatures.map((item, idx) => {
+                          const accents = [
+                            'from-[#7546FF]/15 border-[#7546FF]/25 text-[#C7B3FF]',
+                            'from-[#FF4FA3]/15 border-[#FF4FA3]/25 text-[#FF9ECE]',
+                            'from-[#38BDF8]/12 border-[#38BDF8]/25 text-[#93DBFC]',
+                            'from-emerald-500/12 border-emerald-500/25 text-emerald-300',
+                            'from-amber-500/12 border-amber-500/25 text-amber-200',
+                            'from-[#A855F7]/15 border-[#A855F7]/25 text-[#DFB8FF]',
+                          ]
+                          const accent = accents[idx % accents.length]
+                          return (
+                            <div
+                              key={item.label}
+                              className={cn(
+                                'group flex flex-col justify-between rounded-2xl border bg-gradient-to-br to-[#090913]/90 p-3.5 transition-transform duration-200 hover:-translate-y-0.5 sm:p-4',
+                                accent.split(' ').slice(0, 2).join(' '),
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  'text-[10px] font-semibold uppercase tracking-[0.14em]',
+                                  accent.split(' ')[2],
+                                )}
+                              >
+                                {item.label}
+                              </span>
+                              <p className="mt-1.5 font-display text-sm font-bold leading-snug text-white sm:text-[15px]">
+                                {item.value}
+                              </p>
+                              {item.note && (
+                                <p className="mt-1 text-[11px] leading-snug text-[#A5A3B5]">
+                                  {item.note}
+                                </p>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+
+                    {/* Dress Code Spotlight */}
+                    {event.dressCode && (
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF4FA3]/30 bg-gradient-to-r from-[#FF4FA3]/12 via-[#181026] to-[#7546FF]/12 p-4">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF4FA3]/35 bg-[#0B0B18]/80">
+                            <Shirt className="h-5 w-5 text-[#FF8DC6]" />
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FF9ECE]">
+                              Dress Code
+                            </p>
+                            <p className="mt-0.5 font-display text-sm font-bold text-white sm:text-base">
+                              {event.dressCode.replace(/^dress\s*code:\s*/i, '')}
+                            </p>
+                          </div>
+                        </div>
+                        {/red/i.test(event.dressCode) &&
+                          /black/i.test(event.dressCode) &&
+                          /white/i.test(event.dressCode) && (
+                            <div
+                              className="flex items-center -space-x-1.5"
+                              aria-label="Color palette: Red, Black, White"
+                            >
+                              <span
+                                title="Red"
+                                className="h-7 w-7 rounded-full border-2 border-[#0D0D1B] bg-[#E11D48] shadow-md ring-1 ring-white/20"
+                              />
+                              <span
+                                title="Black"
+                                className="h-7 w-7 rounded-full border-2 border-[#0D0D1B] bg-[#111116] shadow-md ring-1 ring-white/30"
+                              />
+                              <span
+                                title="White"
+                                className="h-7 w-7 rounded-full border-2 border-[#0D0D1B] bg-[#F8FAFC] shadow-md ring-1 ring-white/30"
+                              />
+                            </div>
+                          )}
+                      </div>
+                    )}
+
+                    {/* Compact Date/Time & Venue Strip */}
+                    <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
+                      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 px-4 py-3">
+                        <Clock className="h-4 w-4 shrink-0 text-[#C7B3FF]" />
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A5A3B5]">
+                            When
+                          </p>
+                          <p className="truncate text-xs font-semibold text-white sm:text-sm">
+                            {event.displayDate} • {event.time}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 px-4 py-3">
+                        <MapPin className="h-4 w-4 shrink-0 text-[#FF8DC6]" />
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A5A3B5]">
+                            Where
+                          </p>
+                          <p className="truncate text-xs font-semibold text-white sm:text-sm">
+                            {event.venue}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Organiser Credits Line */}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-white/10 pt-4 text-xs text-[#B8B5C8]">
+                      <span>
+                        Organised by{' '}
+                        <strong className="font-semibold text-white">
+                          {event.organiser.name}
+                        </strong>
+                      </span>
+                      {event.organiser.managedBy && (
+                        <span>
+                          Managed by{' '}
+                          <strong className="font-semibold text-white">
+                            {event.organiser.managedBy}
+                          </strong>
+                        </span>
+                      )}
+                      {event.organiser.prManagedBy && (
+                        <span>
+                          PR:{' '}
+                          <strong className="font-semibold text-white">
+                            {event.organiser.prManagedBy}
+                          </strong>
+                        </span>
+                      )}
+                      {event.organiser.ticketingPartner && (
+                        <span>
+                          Ticketing:{' '}
+                          <strong className="font-semibold text-[#D5C3FF]">
+                            {event.organiser.ticketingPartner}
+                          </strong>
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Subtle Tags */}
+                    {event.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {event.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-0.5 text-[11px] text-[#9E9BB2]"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -329,8 +517,8 @@ export function EventDetailsPage() {
                   </div>
                 )}
 
-                <div className="space-y-4 rounded-2xl border border-white/10 bg-[#101020]/80 p-6">
-                  <h3 className="font-display text-xl font-bold text-white">
+                <div className="space-y-4 rounded-3xl border border-white/10 bg-[#101020]/80 p-5 sm:p-6">
+                  <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                     Event Highlights
                   </h3>
                   <ul className="grid gap-3 sm:grid-cols-2">
