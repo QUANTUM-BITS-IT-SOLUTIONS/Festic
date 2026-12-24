@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, MapPin} from 'lucide-react'
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
-
+import { EVENTS } from '@/data/events'
 
 export function Footer() {
   return (
@@ -65,7 +65,6 @@ export function Footer() {
               </li>
             </ul>
           </div>
-<<<<<<< HEAD
 
           {/* Active Event Helpdesks */}
           <div className="col-span-2 space-y-4 lg:col-span-1">
@@ -114,9 +113,6 @@ export function Footer() {
               ))}
             </div>
           </div>
-=======
-         
->>>>>>> 4f6a6177a573712129a5629c1e7745192a80e726
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A5A3B5] sm:flex-row">
