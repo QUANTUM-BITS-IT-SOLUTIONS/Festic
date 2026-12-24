@@ -68,7 +68,7 @@ export const EVENTS: FesticEvent[] = [
     entryPolicy:
       'Guest list is mandatory (entry limited to 150 people — girls & couples free, stag guest list only). Entry is only valid with an online scanner pass ready at the venue entrance.',
     onlineScannerOnly: true,
-    contactNumbers: ['9664326419'],
+    contactNumbers: ['9256527738','9664326419'],
     featured: true,
     tags: [
       'Merry Christmas',
