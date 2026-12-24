@@ -23,6 +23,12 @@ import {
   Zap,
 } from 'lucide-react'
 import { SectionHeader } from '@/components/common/SectionHeader'
+import {
+  DressCodeSwatches,
+  EventAboutContent,
+  formatDressCodeValue,
+  hasRedBlackWhitePalette,
+} from '@/components/events/EventAboutContent'
 import { EventCard } from '@/components/events/EventCard'
 import { EventSearchBar } from '@/components/events/EventSearchBar'
 import { Badge } from '@/components/ui/badge'
@@ -266,6 +272,17 @@ export function HomePage() {
                             </p>
                           </div>
 
+                          {heroEvent.dressCode && (
+                            <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-[#E6E3F2]">
+                              {hasRedBlackWhitePalette(heroEvent.dressCode) && (
+                                <DressCodeSwatches size="sm" borderClassName="border-[#0B0B18]" />
+                              )}
+                              <span>
+                                Dress Code: {formatDressCodeValue(heroEvent.dressCode)}
+                              </span>
+                            </div>
+                          )}
+
                           {heroEvent.onlineScannerOnly ? (
                             <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#FF4FA3]/35 bg-[#FF4FA3]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#FFE0EF]">
                               <QrCode className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
@@ -451,18 +468,13 @@ export function HomePage() {
                             Online Scanner Only
                           </Badge>
                         )}
-                        {work.dressCode && (
-                          <Badge variant="outline">{work.dressCode}</Badge>
-                        )}
                       </div>
 
-                      <div>
+                      <div className="space-y-4">
                         <h3 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
                           {work.name}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#A5A3B5] sm:text-base">
-                          {work.description}
-                        </p>
+                        <EventAboutContent event={work} compact />
                       </div>
 
                       {/* Key Event Specs */}

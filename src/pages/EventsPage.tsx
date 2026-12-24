@@ -65,6 +65,9 @@ export function EventsPage() {
         const haystack = [
           event.name,
           event.tagline,
+          event.aboutIntro ?? '',
+          event.dressCode ?? '',
+          ...(event.aboutFeatures?.flatMap((f) => [f.label, f.value, f.note ?? '']) ?? []),
           event.venue,
           event.city,
           event.category,

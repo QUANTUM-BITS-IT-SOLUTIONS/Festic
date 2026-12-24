@@ -1,6 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Calendar, CheckCircle2, Heart, Layers, MapPin, QrCode } from 'lucide-react'
 import { motion } from 'framer-motion'
+import {
+  DressCodeSwatches,
+  formatDressCodeValue,
+  hasRedBlackWhitePalette,
+} from '@/components/events/EventAboutContent'
 import { Badge } from '@/components/ui/badge'
 import { useFestic } from '@/hooks/useFestic'
 import type { FesticEvent } from '@/types'
@@ -112,6 +117,15 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <div className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#7546FF]/35 bg-[#7546FF]/12 px-2.5 py-1 text-[11px] font-medium text-[#DFD2FF]">
             <QrCode className="h-3 w-3 shrink-0 text-[#FF4FA3]" />
             <span>Online Scanner Entry Only</span>
+          </div>
+        )}
+
+        {event.dressCode && (
+          <div className="mb-3 mt-2 inline-flex max-w-full w-fit items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-[#DDD9EB]">
+            {hasRedBlackWhitePalette(event.dressCode) && (
+              <DressCodeSwatches size="sm" borderClassName="border-[#101020]" />
+            )}
+            <span className="truncate">{formatDressCodeValue(event.dressCode)}</span>
           </div>
         )}
 
