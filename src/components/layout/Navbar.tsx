@@ -10,6 +10,7 @@ import {
 import { BrandLogo } from '@/components/common/BrandLogo'
 import { Button } from '@/components/ui/button'
 import { CITIES } from '@/data/cities'
+import { EVENTS } from '@/data/events'
 import { useFestic } from '@/hooks/useFestic'
 import { cn } from '@/utils/cn'
 
@@ -94,7 +95,9 @@ export function Navbar() {
                       <span>
                         {city.name}, <span className="text-xs text-[#A5A3B5]">{city.state}</span>
                       </span>
-                      <span className="text-xs text-[#A5A3B5]">{city.eventCount}</span>
+                      <span className="text-xs text-[#A5A3B5]">
+                        {EVENTS.filter((e) => e.citySlug === city.slug).length}
+                      </span>
                     </button>
                   ))}
                 </div>

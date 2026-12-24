@@ -10,6 +10,7 @@ import {
   Disc3,
   Flame,
   MapPin,
+  MessageSquareText,
   Mic2,
   Music,
   PartyPopper,
@@ -44,11 +45,7 @@ const CATEGORY_ICON_MAP: Record<
 
 const UPCOMING_TABS = [
   'All Events',
-  'Clubbing',
-  'Bollywood Parties',
-  'DJ Nights',
-  'Concerts',
-  'Comedy Shows',
+  ...CATEGORIES.map((c) => c.name),
 ] as const
 
 export function HomePage() {
@@ -296,6 +293,14 @@ export function HomePage() {
                                 <ArrowRight className="h-3.5 w-3.5" />
                               </Link>
                             </Button>
+                            {heroEvent.date === '2026-12-25' && (
+                              <Button size="sm" variant="outline" asChild>
+                                <Link to={`/events/${heroEvent.slug}#enquiry-form`}>
+                                  <MessageSquareText className="h-3.5 w-3.5 text-[#FF4FA3]" />
+                                  Enquire Now
+                                </Link>
+                              </Button>
+                            )}
                             {heroEvent.contactNumbers?.[0] && (
                               <Button size="sm" variant="outline" asChild>
                                 <a href={`tel:${heroEvent.contactNumbers[0]}`}>
@@ -403,23 +408,33 @@ export function HomePage() {
                           className="max-h-[540px] w-full object-contain"
                         />
                       </div>
-                      {work.galleryImages?.[1] && (
-                        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 p-2.5">
-                          <img
-                            src={work.galleryImages[1]}
-                            alt={`${work.name} alternate official poster`}
-                            className="h-16 w-16 shrink-0 rounded-xl border border-white/10 object-cover"
-                          />
-                          <div className="min-w-0 text-xs">
-                            <p className="font-semibold text-white">
-                              Official Counter &amp; Hindi Poster Included
+                      {work.galleryImages && work.galleryImages.length > 1 && (
+                        <Link
+                          to={`/events/${work.slug}`}
+                          className="group/posters flex items-center gap-3 rounded-2xl border border-white/10 bg-[#080812]/70 p-2.5 transition-colors hover:border-[#7546FF]/50"
+                        >
+                          <div className="flex shrink-0 -space-x-2">
+                            {work.galleryImages.slice(1).map((imgUrl, gIdx) => (
+                              <img
+                                key={imgUrl}
+                                src={imgUrl}
+                                alt={`${work.name} official poster ${gIdx + 2}`}
+                                className="h-14 w-11 rounded-lg border-2 border-[#080812] object-cover object-top shadow-md transition-transform group-hover/posters:translate-x-0.5"
+                              />
+                            ))}
+                          </div>
+                          <div className="min-w-0 flex-1 text-xs">
+                            <p className="font-semibold text-white group-hover/posters:text-[#D9C7FF]">
+                              {work.galleryImages.length} Official Posters Included
                             </p>
                             <p className="mt-0.5 leading-snug text-[#A5A3B5]">
-                              Switch between both official posters on the event
-                              details page.
+                              {work.offlineCounters?.length
+                                ? 'View all posters, pass info & offline counters.'
+                                : 'View all posters, guest-list rules & enquiry form.'}
                             </p>
                           </div>
-                        </div>
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[#A5A3B5] transition-transform group-hover/posters:translate-x-0.5 group-hover/posters:text-white" />
+                        </Link>
                       )}
                     </div>
 
@@ -521,7 +536,7 @@ export function HomePage() {
 
                       {/* Highlights */}
                       <div className="grid gap-2.5 sm:grid-cols-2">
-                        {work.eventHighlights.slice(0, work.entryPolicy ? 4 : 6).map((item) => (
+                        {work.eventHighlights.slice(0, 6).map((item) => (
                           <div
                             key={item}
                             className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#080812]/60 p-3 text-xs leading-relaxed text-[#DFDCEB]"
@@ -561,6 +576,19 @@ export function HomePage() {
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         </Button>
+                        {work.date === '2026-12-25' && (
+                          <Button
+                            size="lg"
+                            variant="outline"
+                            className="w-full sm:w-auto"
+                            asChild
+                          >
+                            <Link to={`/events/${work.slug}#enquiry-form`}>
+                              <MessageSquareText className="h-4 w-4 text-[#FF4FA3]" />
+                              Send Enquiry
+                            </Link>
+                          </Button>
+                        )}
                         {work.contactNumbers?.[0] && (
                           <Button
                             size="lg"
@@ -724,19 +752,19 @@ export function HomePage() {
               step: '01',
               icon: Compass,
               title: 'Discover Alwar Events',
-              body: 'Browse verified local event details, venues, dates, and official offline ticket counters.',
+              body: 'Browse verified venues, timings, official posters, and entry rules across Alwar.',
             },
             {
               step: '02',
               icon: Ticket,
-              title: 'Explore Pass Options',
-              body: 'Compare available pass tiers, inclusions, and official counter locations for each event.',
+              title: 'Check Entry & Pass Info',
+              body: 'Review guest-list rules, online scanner requirements, pass tiers, and counter locations.',
             },
             {
               step: '03',
               icon: QrCode,
-              title: 'Connect & Book Direct',
-              body: 'Reach out directly on the listed organiser helpline numbers or visit official ticket counters.',
+              title: 'Enquire or Book Direct',
+              body: 'Submit an enquiry online, call the organiser helpline, or visit official ticket counters.',
             },
           ].map((item) => {
             const Icon = item.icon

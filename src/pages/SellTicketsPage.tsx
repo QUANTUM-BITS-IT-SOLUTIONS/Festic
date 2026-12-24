@@ -151,7 +151,7 @@ export function SellTicketsPage() {
         </div>
       </section>
 
-      <section id="organiser-form" className="container pt-2 sm:pt-4">
+      <section id="organiser-form" className="container scroll-mt-24 pt-2 sm:pt-4">
         <div className="grid gap-8 rounded-2xl border border-white/12 bg-[#101020]/90 p-4 sm:gap-10 sm:rounded-3xl sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
             <Badge variant="default">Organiser Onboarding</Badge>

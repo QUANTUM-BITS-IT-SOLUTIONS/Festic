@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Calendar, CheckCircle2, Heart, MapPin, QrCode } from 'lucide-react'
+import { Calendar, CheckCircle2, Heart, Layers, MapPin, QrCode } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
 import { useFestic } from '@/hooks/useFestic'
@@ -65,9 +65,17 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
         {/* Date pill & Category at bottom of image */}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-          <Badge variant="default" className="backdrop-blur-md">
-            {event.category}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant="default" className="backdrop-blur-md">
+              {event.category}
+            </Badge>
+            {event.galleryImages && event.galleryImages.length > 1 && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#080812]/80 px-2 py-0.5 text-[10px] font-medium text-[#E6E3F2] backdrop-blur-md">
+                <Layers className="h-3 w-3 text-[#FF4FA3]" />
+                {event.galleryImages.length} Posters
+              </span>
+            )}
+          </div>
           <div className="flex flex-col items-center rounded-xl border border-white/15 bg-[#080812]/85 px-2.5 py-1.5 text-center backdrop-blur-md">
             <span className="text-[10px] font-bold tracking-wider text-[#FF4FA3]">
               {shortDate.month}

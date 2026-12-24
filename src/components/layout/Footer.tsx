@@ -92,12 +92,23 @@ export function Footer() {
                     ))}
                   </p>
                   <p className="text-[11px] leading-relaxed text-[#A5A3B5]/85">
+                    {event.displayDate} • {event.time}
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-[#A5A3B5]/80">
                     {event.onlineScannerOnly
-                      ? 'Online scanner entry only'
+                      ? 'Guest list & online scanner entry'
                       : event.offlineCounters && event.offlineCounters.length > 0
                         ? `Counters: ${event.offlineCounters.map((c) => c.name).join(' & ')}`
                         : event.venue}
                   </p>
+                  {event.date === '2026-12-25' && (
+                    <Link
+                      to={`/events/${event.slug}#enquiry-form`}
+                      className="inline-flex items-center gap-1 pt-0.5 text-[11px] font-semibold text-[#FF9ECE] transition-colors hover:text-white"
+                    >
+                      Send Enquiry <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>

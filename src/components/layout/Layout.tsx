@@ -5,11 +5,27 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { Navbar } from '@/components/layout/Navbar'
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1)
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return true
+        }
+        return false
+      }
+      if (!scrollToTarget()) {
+        const timer = window.setTimeout(scrollToTarget, 80)
+        return () => window.clearTimeout(timer)
+      }
+      return
+    }
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pathname, hash])
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#080812] text-white">

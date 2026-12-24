@@ -9,7 +9,7 @@ export const CITIES: CityInfo[] = [
     active: true,
     eventCount: 2,
     highlightNeighborhoods: [
-      'Hotel Flamingoo (200 ft Road)',
+      'Hotel Flamingoo Banquet (200 ft Road)',
       'Hotel Saroop Vilas',
       'Jail Circle',
       'Nangli Circle',

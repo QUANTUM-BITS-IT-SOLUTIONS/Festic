@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -6,9 +6,13 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Heart,
   MapPin,
+  Maximize2,
+  MessageSquareText,
   Phone,
   QrCode,
   Share2,
@@ -18,7 +22,13 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { EnquiryForm } from '@/components/events/EnquiryForm'
 import { EVENTS } from '@/data/events'
 import { useFestic } from '@/hooks/useFestic'
 import { cn } from '@/utils/cn'
@@ -31,7 +41,14 @@ export function EventDetailsPage() {
   const event = useMemo(() => EVENTS.find((e) => e.slug === slug), [slug])
   const [selectedTierId, setSelectedTierId] = useState<string>('')
   const [activePosterIdx, setActivePosterIdx] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
+
+  useEffect(() => {
+    setSelectedTierId('')
+    setActivePosterIdx(0)
+    setLightboxOpen(false)
+  }, [slug])
 
   if (!event) {
     return (
@@ -77,8 +94,8 @@ export function EventDetailsPage() {
       <section className="relative overflow-hidden border-b border-white/10 pt-5 pb-8 sm:pt-8 sm:pb-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-3xl"
-          style={{ backgroundImage: `url(${event.posterImage})` }}
+          className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-20 blur-3xl transition-all duration-500"
+          style={{ backgroundImage: `url(${activePoster})` }}
         />
         <div
           aria-hidden="true"
@@ -97,37 +114,50 @@ export function EventDetailsPage() {
           <div className="grid gap-6 lg:grid-cols-[360px_1fr] lg:gap-8">
             {/* Poster + Switcher */}
             <div className="mx-auto w-full max-w-[300px] space-y-3 sm:max-w-[360px]">
-              <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#0B0B16] shadow-2xl">
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Open poster fullscreen"
+                className="group relative block w-full overflow-hidden rounded-3xl border border-white/15 bg-[#0B0B16] shadow-2xl transition-colors hover:border-[#7546FF]/60"
+              >
                 <img
                   src={activePoster}
                   alt={event.name}
-                  className="w-full object-contain"
+                  className="max-h-[480px] w-full object-contain"
                 />
-              </div>
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080812]/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
+                  <Maximize2 className="h-3 w-3 text-[#FF4FA3]" />
+                  Zoom
+                </span>
+              </button>
               {posterList.length > 1 && (
-                <div className="flex items-center gap-2.5">
-                  {posterList.map((imgUrl, idx) => (
-                    <button
-                      key={imgUrl}
-                      type="button"
-                      onClick={() => setActivePosterIdx(idx)}
-                      className={cn(
-                        'overflow-hidden rounded-xl border-2 transition-all',
-                        idx === activePosterIdx
-                          ? 'border-[#FF4FA3] shadow-neon-pink'
-                          : 'border-white/15 opacity-70 hover:opacity-100',
-                      )}
-                    >
-                      <img
-                        src={imgUrl}
-                        alt={`${event.name} poster ${idx + 1}`}
-                        className="h-16 w-14 object-cover"
-                      />
-                    </button>
-                  ))}
-                  <span className="text-xs text-[#A5A3B5]">
-                    Official Posters ({activePosterIdx + 1}/{posterList.length})
-                  </span>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {posterList.map((imgUrl, idx) => (
+                      <button
+                        key={imgUrl}
+                        type="button"
+                        onClick={() => setActivePosterIdx(idx)}
+                        aria-label={`Show poster ${idx + 1} of ${posterList.length}`}
+                        aria-pressed={idx === activePosterIdx}
+                        className={cn(
+                          'overflow-hidden rounded-xl border-2 transition-all',
+                          idx === activePosterIdx
+                            ? 'border-[#FF4FA3] shadow-neon-pink'
+                            : 'border-white/15 opacity-70 hover:opacity-100',
+                        )}
+                      >
+                        <img
+                          src={imgUrl}
+                          alt={`${event.name} poster ${idx + 1}`}
+                          className="h-16 w-12 object-cover object-top"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-[#A5A3B5]">
+                    Official Posters ({activePosterIdx + 1}/{posterList.length}) • Tap poster to zoom
+                  </p>
                 </div>
               )}
             </div>
@@ -189,9 +219,22 @@ export function EventDetailsPage() {
 
               {/* Action Buttons */}
               <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                {event.date === '2026-12-25' && (
+                  <Button
+                    size="lg"
+                    className="col-span-2 w-full sm:w-auto"
+                    asChild
+                  >
+                    <a href="#enquiry-form">
+                      <MessageSquareText className="h-4 w-4" />
+                      Send Enquiry
+                    </a>
+                  </Button>
+                )}
                 {event.contactNumbers?.[0] && (
                   <Button
                     size="lg"
+                    variant={event.date === '2026-12-25' ? 'outline' : 'default'}
                     className="col-span-2 w-full sm:w-auto"
                     asChild
                   >
@@ -239,6 +282,7 @@ export function EventDetailsPage() {
       <section className="container pt-6 sm:pt-10">
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
           <div className="min-w-0">
+            {event.date === '2026-12-25' && <EnquiryForm />}
             <Tabs defaultValue="overview">
               <TabsList className="w-full justify-start overflow-x-auto no-scrollbar">
                 <TabsTrigger value="overview" className="px-3 text-xs sm:px-4 sm:text-sm">
@@ -548,7 +592,14 @@ export function EventDetailsPage() {
                 : activeTier.priceLabel || 'Pass Enquiry'}
             </p>
           </div>
-          {event.contactNumbers?.[0] ? (
+          {event.date === '2026-12-25' ? (
+            <Button size="sm" className="h-10 shrink-0 px-4" asChild>
+              <a href="#enquiry-form">
+                <MessageSquareText className="h-4 w-4" />
+                Enquire Now
+              </a>
+            </Button>
+          ) : event.contactNumbers?.[0] ? (
             <Button size="sm" className="h-10 shrink-0 px-4" asChild>
               <a href={`tel:${event.contactNumbers[0]}`}>
                 <Phone className="h-4 w-4" />
@@ -567,6 +618,53 @@ export function EventDetailsPage() {
           )}
         </div>
       </div>
+
+      {/* Poster Lightbox Dialog */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className="max-w-3xl border-white/15 bg-[#080812]/95 p-3 sm:p-5">
+          <DialogTitle className="pr-8 text-sm sm:text-base">
+            {event.name}{' '}
+            {posterList.length > 1 && (
+              <span className="font-normal text-[#A5A3B5]">
+                ({activePosterIdx + 1}/{posterList.length})
+              </span>
+            )}
+          </DialogTitle>
+          <div className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-black/50">
+            <img
+              src={activePoster}
+              alt={`${event.name} poster ${activePosterIdx + 1}`}
+              className="max-h-[75dvh] w-auto object-contain"
+            />
+            {posterList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous poster"
+                  onClick={() =>
+                    setActivePosterIdx(
+                      (prev) => (prev - 1 + posterList.length) % posterList.length,
+                    )
+                  }
+                  className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#080812]/85 text-white backdrop-blur-md transition-colors hover:border-[#FF4FA3]"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next poster"
+                  onClick={() =>
+                    setActivePosterIdx((prev) => (prev + 1) % posterList.length)
+                  }
+                  className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#080812]/85 text-white backdrop-blur-md transition-colors hover:border-[#FF4FA3]"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
