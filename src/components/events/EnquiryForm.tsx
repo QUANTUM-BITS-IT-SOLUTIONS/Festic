@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label'
 import { SpotlightCard } from '@/components/common/PremiumMotion'
 import { cn } from '@/utils/cn'
 
-const ENQUIRY_ENDPOINT = 'https://ticket-form-seven.vercel.app/api/enquiries'
+const ENQUIRY_ENDPOINT = 'https://enquiry-filmy.vercel.app/api/enquiries'
 
 type EntryType = 'COUPLE' | 'STAG' | ''
 
