@@ -73,10 +73,27 @@ const config: Config = {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        'float-orb': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '33%': { transform: 'translate3d(32px, -24px, 0) scale(1.08)' },
+          '66%': { transform: 'translate3d(-24px, 18px, 0) scale(0.95)' },
+        },
+        'float-orb-reverse': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '33%': { transform: 'translate3d(-28px, 22px, 0) scale(0.94)' },
+          '66%': { transform: 'translate3d(26px, -18px, 0) scale(1.06)' },
+        },
+        'gradient-shift': {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
       },
       animation: {
         'pulse-glow': 'pulse-glow 5s ease-in-out infinite',
         shimmer: 'shimmer 3s linear infinite',
+        'float-orb': 'float-orb 18s ease-in-out infinite',
+        'float-orb-reverse': 'float-orb-reverse 22s ease-in-out infinite',
+        'gradient-shift': 'gradient-shift 8s ease infinite',
       },
     },
   },

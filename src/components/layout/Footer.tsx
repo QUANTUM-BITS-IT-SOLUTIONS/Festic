@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { BrandLogo } from '@/components/common/BrandLogo'
+import { AsymmetricDivider } from '@/components/common/PremiumMotion'
 import { CATEGORIES } from '@/data/categories'
 import { CITIES } from '@/data/cities'
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#06060E]">
+    <div className="relative mt-6">
+      <AsymmetricDivider variant="slant-right" fillColor="rgba(6, 6, 14, 0.78)" />
+      <footer className="bg-[#06060E]/78 backdrop-blur-2xl">
       <div className="container py-10 pb-24 md:py-14">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-10">
           {/* Brand */}
@@ -97,6 +100,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
+    </div>
   )
 }

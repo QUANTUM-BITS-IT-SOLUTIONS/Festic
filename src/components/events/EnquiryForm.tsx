@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { AlertCircle, CheckCircle2, Loader2, MessageSquareText, Minus, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { SpotlightCard } from '@/components/common/PremiumMotion'
 import { cn } from '@/utils/cn'
 
 const ENQUIRY_ENDPOINT = 'https://ticket-form-seven.vercel.app/api/enquiries'
@@ -147,12 +149,30 @@ export function EnquiryForm() {
   }
 
   return (
-    <div
+    <motion.div
       id="enquiry-form"
-      className="mb-6 scroll-mt-24 rounded-3xl border border-[#7546FF]/35 bg-gradient-to-br from-[#131228] via-[#101020] to-[#1A0E24] p-5 shadow-2xl sm:mb-8 sm:p-6"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="border-beam glass-card mb-6 scroll-mt-24 rounded-3xl border-[#9B78FF]/30 sm:mb-8"
     >
-      <div className="mb-5 flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF4FA3]/30 bg-[#FF4FA3]/10">
+      <SpotlightCard
+        spotlightColor="rgba(255, 79, 163, 0.2)"
+        className="rounded-3xl p-5 sm:p-6"
+      >
+      {/* Subtle refractive corner orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#FF4FA3]/18 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -left-16 h-48 w-48 rounded-full bg-[#7546FF]/18 blur-3xl"
+      />
+
+      <div className="relative mb-5 flex items-start gap-3">
+        <div className="glass-pill flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-[#FF4FA3]/35 bg-[#FF4FA3]/12">
           <MessageSquareText className="h-5 w-5 text-[#FF4FA3]" />
         </div>
         <div className="space-y-1">
@@ -165,32 +185,44 @@ export function EnquiryForm() {
         </div>
       </div>
 
-      {submitted && (
-        <div
-          role="status"
-          className="mb-5 flex items-start gap-2.5 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-sm text-emerald-200"
-        >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
-          <div>
-            <p className="font-semibold text-emerald-100">Enquiry received!</p>
-            <p className="mt-0.5 text-xs text-emerald-200/90 sm:text-sm">
-              Thank you! Our team has received your enquiry and will contact you shortly.
-            </p>
-          </div>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {submitted && (
+          <motion.div
+            key="enquiry-success"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            role="status"
+            className="relative mb-5 flex items-start gap-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/12 p-3.5 text-sm text-emerald-200 backdrop-blur-md"
+          >
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+            <div>
+              <p className="font-semibold text-emerald-100">Enquiry received!</p>
+              <p className="mt-0.5 text-xs text-emerald-200/90 sm:text-sm">
+                Thank you! Our team has received your enquiry and will contact you shortly.
+              </p>
+            </div>
+          </motion.div>
+        )}
 
-      {submitError && (
-        <div
-          role="alert"
-          className="mb-5 flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-sm text-rose-200"
-        >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
-          <span>{submitError}</span>
-        </div>
-      )}
+        {submitError && (
+          <motion.div
+            key="enquiry-error"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            role="alert"
+            className="relative mb-5 flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/12 p-3.5 text-sm text-rose-200 backdrop-blur-md"
+          >
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
+            <span>{submitError}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className="relative space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           {/* Name */}
           <div className="space-y-1.5">
@@ -364,6 +396,7 @@ export function EnquiryForm() {
           )}
         </Button>
       </form>
-    </div>
+      </SpotlightCard>
+    </motion.div>
   )
 }

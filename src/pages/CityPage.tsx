@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Compass, MapPin } from 'lucide-react'
-import { EventCard } from '@/components/events/EventCard'
+import { EventBentoGrid } from '@/components/events/EventBentoGrid'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { CATEGORIES } from '@/data/categories'
@@ -127,11 +127,11 @@ export function CityPage() {
         </div>
 
         {cityEvents.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {cityEvents.map((event, idx) => (
-              <EventCard key={event.id} event={event} index={idx} />
-            ))}
-          </div>
+          <EventBentoGrid
+            events={[...cityEvents].sort(
+              (a, b) => Number(a.status === 'completed') - Number(b.status === 'completed'),
+            )}
+          />
         ) : (
           <div className="rounded-3xl border border-white/10 bg-[#101020]/70 px-6 py-12 text-center">
             <p className="font-display text-xl font-bold text-white">

@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowRight,
   BarChart3,
@@ -24,12 +24,18 @@ import {
 } from 'lucide-react'
 import { SectionHeader } from '@/components/common/SectionHeader'
 import {
+  AsymmetricDivider,
+  EventMarquee,
+  SpotlightCard,
+  TiltCard,
+} from '@/components/common/PremiumMotion'
+import {
   DressCodeSwatches,
   EventAboutContent,
   formatDressCodeValue,
   hasRedBlackWhitePalette,
 } from '@/components/events/EventAboutContent'
-import { EventCard } from '@/components/events/EventCard'
+import { EventBentoGrid } from '@/components/events/EventBentoGrid'
 import { EventSearchBar } from '@/components/events/EventSearchBar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -75,26 +81,69 @@ export function HomePage() {
   }, [activeTab])
 
   const alwarEvents = useMemo(
-    () => EVENTS.filter((e) => e.citySlug === 'alwar'),
+    () =>
+      [...EVENTS]
+        .filter((e) => e.citySlug === 'alwar')
+        .sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed')),
     [],
   )
+
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const orbParallaxY = useTransform(heroScroll, [0, 1], [0, 110])
+  const deskParallaxY = useTransform(heroScroll, [0, 1], [0, 42])
+
+  const HERO_PARTICLES = [
+    { left: '8%', top: '72%', delay: '0s', duration: '11s', size: 'h-1.5 w-1.5' },
+    { left: '22%', top: '86%', delay: '1.8s', duration: '9.5s', size: 'h-1 w-1' },
+    { left: '38%', top: '68%', delay: '3.2s', duration: '12s', size: 'h-1.5 w-1.5' },
+    { left: '54%', top: '82%', delay: '0.9s', duration: '10s', size: 'h-1 w-1' },
+    { left: '72%', top: '76%', delay: '2.5s', duration: '11.5s', size: 'h-1.5 w-1.5' },
+    { left: '88%', top: '88%', delay: '4.1s', duration: '9s', size: 'h-1 w-1' },
+  ]
 
   return (
     <div className="pb-10 sm:pb-16">
       {/* 2. PROFESSIONAL TRUST-FIRST HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-white/10 pt-7 pb-10 sm:pt-14 sm:pb-20">
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden pt-7 pb-20 sm:pt-14 sm:pb-28"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 ambient-grid opacity-45"
         />
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-32 top-8 h-96 w-96 rounded-full bg-[#7546FF]/20 blur-[140px]"
+          style={{ y: orbParallaxY }}
+          className="pointer-events-none absolute -left-32 top-8 h-96 w-96 rounded-full bg-[#7546FF]/28 blur-[140px]"
         />
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#FF4FA3]/15 blur-[140px]"
+          style={{ y: orbParallaxY }}
+          className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#FF4FA3]/22 blur-[140px]"
         />
+        {/* Floating ambient embers */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {HERO_PARTICLES.map((p, idx) => (
+            <span
+              key={idx}
+              style={{
+                left: p.left,
+                top: p.top,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
+              }}
+              className={cn(
+                'animate-rise-particle absolute rounded-full bg-gradient-to-t from-[#7546FF] to-[#FF9ECE] opacity-0 blur-[0.5px]',
+                p.size,
+              )}
+            />
+          ))}
+        </div>
 
         <div className="container relative">
           <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
@@ -105,17 +154,43 @@ export function HomePage() {
               transition={{ duration: 0.45 }}
               className="space-y-5 sm:space-y-6"
             >
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/12 bg-[#101020]/90 px-3.5 py-1.5 text-[11px] font-medium text-[#E0D3FF] backdrop-blur-md sm:text-xs">
+              <motion.div
+                initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="glass-pill inline-flex flex-wrap items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-[#E0D3FF] sm:text-xs"
+              >
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Official Event Discovery &amp; Ticketing</span>
                 <span className="text-white/25">•</span>
                 <span className="text-[#C7C4D6]">Alwar, Rajasthan</span>
-              </div>
+              </motion.div>
 
               <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-                Verified Events. <br />
-                Seamless Entry. <br />
-                <span className="text-neon-gradient">Your Festic.</span>
+                <motion.span
+                  initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Verified Events.
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Seamless Entry.
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-neon-gradient block"
+                >
+                  Your Festic.
+                </motion.span>
               </h1>
 
               <p className="max-w-xl text-sm leading-relaxed text-[#A5A3B5] sm:text-lg">
@@ -196,23 +271,28 @@ export function HomePage() {
             {/* Right: Interactive Confirmed Events Desk */}
             {heroEvent && (
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08 }}
+                style={{ y: deskParallaxY }}
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                 className="relative mx-auto w-full max-w-xl lg:ml-auto"
               >
-                <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-[#7546FF]/35 via-[#FF4FA3]/25 to-transparent blur-2xl opacity-70" />
-                <div className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[#0D0D1C]/95 shadow-2xl backdrop-blur-xl">
+                <div className="animate-pulse-glow absolute -inset-2 rounded-[32px] bg-gradient-to-br from-[#7546FF]/42 via-[#FF4FA3]/30 to-transparent blur-2xl" />
+                <div className="border-beam glass-card relative rounded-[26px]">
+                  <SpotlightCard className="rounded-[26px]">
                   {/* Desk Header */}
-                  <div className="flex items-center justify-between border-b border-white/10 bg-[#121226]/80 px-4 py-3 sm:px-5">
+                  <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.04] px-4 py-3 backdrop-blur-xl sm:px-5">
                     <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      <span className="relative flex h-2.5 w-2.5">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                      </span>
                       <span className="text-xs font-semibold uppercase tracking-wider text-[#E6E3F2]">
                         Active Lineup • Alwar
                       </span>
                     </div>
-                    <Badge variant="outline" className="text-[10px]">
-                      {featuredWorks.length} Confirmed
+                    <Badge variant="outline" className="glass-pill text-[10px]">
+                      {featuredWorks.length} Featured
                     </Badge>
                   </div>
 
@@ -229,12 +309,18 @@ export function HomePage() {
                       >
                         <Link
                           to={`/events/${heroEvent.slug}`}
-                          className="group relative mx-auto w-full max-w-[200px] overflow-hidden rounded-2xl border border-white/12 bg-[#080812] sm:mx-0 sm:max-w-none"
+                          className="group relative mx-auto flex aspect-[3/4] w-full max-w-[200px] items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0D0B1D] sm:mx-0 sm:max-w-none"
                         >
                           <img
                             src={heroEvent.posterImage}
+                            alt=""
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-xl saturate-150"
+                          />
+                          <img
+                            src={heroEvent.posterImage}
                             alt={heroEvent.name}
-                            className="aspect-[3/4] w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="relative z-10 h-full w-full object-contain p-1 drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         </Link>
 
@@ -389,17 +475,36 @@ export function HomePage() {
                       </div>
                     )}
                   </div>
+                  </SpotlightCard>
                 </div>
               </motion.div>
             )}
           </div>
-
-          {/* 3. EVENT SEARCH INTERFACE */}
-          <div className="mt-8 sm:mt-12">
-            <EventSearchBar />
-          </div>
         </div>
       </section>
+
+      {/* Floating Search Bar straddling the Hero → Marquee asymmetric seam */}
+      <div className="container relative z-30 -mt-12 sm:-mt-16">
+        <EventSearchBar />
+      </div>
+
+      {/* Slanted Kinetic Ticker Ribbon cutting diagonally into Our Works */}
+      <div className="relative z-20 mt-6 overflow-x-clip py-3 sm:mt-8">
+        <div className="-mx-6 -rotate-[1.1deg] border-y border-white/15 bg-gradient-to-r from-[#7546FF]/15 via-[#0B0B1B]/90 to-[#FF4FA3]/15 shadow-[0_14px_40px_-14px_rgba(117,70,255,0.45)]">
+          <EventMarquee
+            className="border-y-0 bg-transparent py-3.5"
+            items={[
+              'Alwar Live Events',
+              'The Filmy Club — NYE 2026',
+              'Hotel Saroop Vilas',
+              'Bollywood • Punjabi • Commercial DJ',
+              'Verified Ticketing Partner',
+              'Official Event Enquiries Open',
+              'Grand 2027 Countdown',
+            ]}
+          />
+        </div>
+      </div>
 
       {/* 4. OUR WORKS — FEATURED ALWAR SHOWCASE */}
       {featuredWorks.length > 0 && (
@@ -417,10 +522,18 @@ export function HomePage() {
             {featuredWorks.map((work, workIdx) => {
               const isReversed = workIdx % 2 === 1
               return (
-                <div
+                <motion.div
                   key={work.id}
-                  className="relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br from-[#131328] via-[#101020] to-[#1A102B] p-4 sm:rounded-3xl sm:p-8 lg:p-10"
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.55, delay: Math.min(workIdx * 0.08, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                  className={cn(
+                    'glass-card glass-panel-hover relative rounded-2xl sm:rounded-3xl',
+                    work.status !== 'completed' && 'border-beam',
+                  )}
                 >
+                  <SpotlightCard className="rounded-2xl p-4 sm:rounded-3xl sm:p-8 lg:p-10">
                   <div
                     className={cn(
                       'pointer-events-none absolute top-0 h-72 w-72 rounded-full blur-[110px]',
@@ -431,14 +544,22 @@ export function HomePage() {
                   />
                   <div className="relative grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr]">
                     <div className={cn('grid gap-3', isReversed && 'lg:order-2')}>
-                      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#080812]">
-                        <img
-                          src={work.posterImage}
-                          alt={work.name}
-                          loading="lazy"
-                          className="max-h-[540px] w-full object-contain"
-                        />
-                      </div>
+                      <TiltCard maxTilt={6} className="rounded-2xl">
+                        <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-[#0D0B1D] shadow-2xl">
+                          <img
+                            src={work.posterImage}
+                            alt=""
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
+                          />
+                          <img
+                            src={work.posterImage}
+                            alt={work.name}
+                            loading="lazy"
+                            className="relative z-10 h-full w-full object-contain p-2 drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
+                          />
+                        </div>
+                      </TiltCard>
                       {work.galleryImages && work.galleryImages.length > 1 && (
                         <Link
                           to={`/events/${work.slug}`}
@@ -649,15 +770,20 @@ export function HomePage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                  </SpotlightCard>
+                </motion.div>
               )
             })}
           </div>
         </section>
       )}
 
+      {/* Asymmetric Join: Our Works → Upcoming Events */}
+      <AsymmetricDivider variant="slant-right" fillColor="rgba(14, 12, 30, 0.78)" />
+
       {/* 5. UPCOMING EVENTS */}
-      <section className="container py-10 sm:py-16">
+      <section className="relative bg-[#0E0C1E]/78 py-12 sm:py-20">
+        <div className="container">
         <SectionHeader
           eyebrow="Live Listings"
           title="Upcoming Events"
@@ -669,29 +795,33 @@ export function HomePage() {
 
         {/* Interactive Tabs */}
         <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:mb-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-          {UPCOMING_TABS.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={cn(
-                'min-h-[40px] shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
-                activeTab === tab
-                  ? 'border-transparent bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white shadow-[0_6px_22px_-6px_rgba(117,70,255,0.6)]'
-                  : 'border-white/10 bg-[#101020] text-[#A5A3B5] hover:border-white/25 hover:text-white',
-              )}
-            >
-              {tab}
-            </button>
-          ))}
+          {UPCOMING_TABS.map((tab) => {
+            const isActive = activeTab === tab
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={cn(
+                  'relative min-h-[40px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm',
+                  isActive ? 'text-white' : 'glass-pill text-[#B5B2C6] hover:text-white',
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="upcoming-tab-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] shadow-[0_8px_26px_-6px_rgba(117,70,255,0.68),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            )
+          })}
         </div>
 
         {upcomingEvents.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {upcomingEvents.map((event, idx) => (
-              <EventCard key={event.id} event={event} index={idx} />
-            ))}
-          </div>
+          <EventBentoGrid events={upcomingEvents} />
         ) : (
           <div className="rounded-2xl border border-white/10 bg-[#101020]/70 p-10 text-center">
             <p className="font-display text-lg font-bold text-white">
@@ -706,7 +836,11 @@ export function HomePage() {
             </Button>
           </div>
         )}
+        </div>
       </section>
+
+      {/* Asymmetric Join: Upcoming Events → Explore by Category */}
+      <AsymmetricDivider variant="stepped" fillColor="rgba(14, 12, 30, 0.78)" flip />
 
       {/* 6. EXPLORE BY CATEGORY */}
       <section className="container py-10 sm:py-20">
@@ -719,15 +853,27 @@ export function HomePage() {
           className="mb-6 sm:mb-8"
         />
 
-        <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {CATEGORIES.map((cat) => {
+        {/* Asymmetric Bento Category Grid */}
+        <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
+          {CATEGORIES.map((cat, idx) => {
             const Icon = CATEGORY_ICON_MAP[cat.iconName]
             const count = EVENTS.filter((e) => e.category === cat.name).length
+            const spans = [
+              'lg:col-span-5',
+              'lg:col-span-4',
+              'lg:col-span-3',
+              'lg:col-span-3',
+              'lg:col-span-4',
+              'lg:col-span-5',
+            ]
             return (
               <Link
                 key={cat.slug}
                 to={`/events?category=${encodeURIComponent(cat.name)}`}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#101020]/90 p-5 sm:p-6 glass-panel-hover"
+                className={cn(
+                  'glass-card glass-panel-hover group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6',
+                  spans[idx % spans.length],
+                )}
               >
                 <div
                   className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg"
@@ -758,8 +904,11 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Asymmetric Join: Categories → Popular in Alwar */}
+      <AsymmetricDivider variant="slant-left" fillColor="rgba(13, 11, 28, 0.85)" />
+
       {/* 7. POPULAR IN ALWAR */}
-      <section className="border-y border-white/10 bg-[#0B0B17]/85 py-10 sm:py-20">
+      <section className="relative bg-[#0D0B1C]/85 py-12 sm:py-20">
         <div className="container">
           <SectionHeader
             eyebrow="Home City"
@@ -770,13 +919,12 @@ export function HomePage() {
             className="mb-6 sm:mb-8"
           />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {alwarEvents.map((event, idx) => (
-              <EventCard key={event.id} event={event} index={idx} />
-            ))}
-          </div>
+          <EventBentoGrid events={alwarEvents} />
         </div>
       </section>
+
+      {/* Asymmetric Join: Popular in Alwar → How Festic Works */}
+      <AsymmetricDivider variant="chevron-offset" fillColor="rgba(13, 11, 28, 0.85)" flip />
 
       {/* 8. HOW FESTIC WORKS */}
       <section className="container py-10 sm:py-20">
@@ -788,22 +936,25 @@ export function HomePage() {
           className="mb-8 sm:mb-12"
         />
 
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
           {[
             {
               step: '01',
+              span: 'lg:col-span-5',
               icon: Compass,
               title: 'Discover Alwar Events',
               body: 'Browse verified venues, timings, official posters, and entry rules across Alwar.',
             },
             {
               step: '02',
+              span: 'lg:col-span-4',
               icon: Ticket,
               title: 'Check Entry & Pass Info',
               body: 'Review guest-list rules, online scanner requirements, pass tiers, and counter locations.',
             },
             {
               step: '03',
+              span: 'lg:col-span-3',
               icon: QrCode,
               title: 'Enquire or Book Direct',
               body: 'Submit an enquiry online, call the organiser helpline, or visit official ticket counters.',
@@ -813,7 +964,10 @@ export function HomePage() {
             return (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-white/10 bg-[#101020]/85 p-7"
+                className={cn(
+                  'glass-card glass-panel-hover relative rounded-2xl p-6 sm:p-7',
+                  item.span,
+                )}
               >
                 <div className="mb-5 flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#7546FF]/25 to-[#FF4FA3]/25 text-white">
@@ -835,9 +989,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. ORGANISER PROMOTION SECTION */}
+      {/* 9 & 10. INTERLOCKING ASYMMETRIC ORGANISER PROMO + FINAL CTA */}
       <section className="container py-6 sm:py-12">
-        <div className="relative overflow-hidden rounded-2xl border border-[#7546FF]/35 bg-gradient-to-r from-[#171232] via-[#121024] to-[#23102A] p-5 sm:rounded-3xl sm:p-10 lg:p-12">
+        <div className="glass-card relative overflow-hidden rounded-2xl border-[#7546FF]/35 bg-gradient-to-r from-[#171232]/85 via-[#121024]/80 to-[#23102A]/85 p-5 pb-12 sm:rounded-3xl sm:p-10 sm:pb-20 lg:w-[92%] lg:p-12 lg:pb-24">
           <div className="grid items-center gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
             <div className="space-y-4">
               <Badge variant="pink">For Venues, Clubs &amp; Promoters</Badge>
@@ -901,11 +1055,9 @@ export function HomePage() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* 10. FINAL CTA */}
-      <section className="container pt-6 pb-4 sm:pt-10 sm:pb-8">
-        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#101020] px-5 py-10 text-center sm:rounded-3xl sm:px-12 sm:py-14">
+        {/* Interlocking Final CTA overlapping Organiser Promo bottom-right */}
+        <div className="border-beam glass-card relative z-20 -mt-8 ml-auto w-[96%] overflow-hidden rounded-2xl bg-[#101022]/90 px-5 py-10 text-center sm:-mt-14 sm:w-[90%] sm:rounded-3xl sm:px-12 sm:py-14 lg:w-[78%]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(117,70,255,0.28),transparent_68%)]"

@@ -44,7 +44,7 @@ export function EventSearchBar({ className, compact = false }: EventSearchBarPro
     <form
       onSubmit={handleSubmit}
       className={cn(
-        'glass-panel rounded-2xl p-2.5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)]',
+        'glass-card rounded-2xl p-2.5 sm:p-3',
         className,
       )}
     >
@@ -68,7 +68,7 @@ export function EventSearchBar({ className, compact = false }: EventSearchBarPro
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search events, venues, or organisers..."
-            className="h-11 min-h-[44px] w-full rounded-xl border border-white/10 bg-[#080812]/80 pl-10 pr-4 text-base text-white placeholder:text-[#A5A3B5]/70 focus:border-[#7546FF] focus:outline-none sm:h-12 sm:text-sm"
+            className="h-11 min-h-[44px] w-full rounded-xl border border-white/12 bg-[#080812]/55 pl-10 pr-4 text-base text-white backdrop-blur-md placeholder:text-[#A5A3B5]/70 transition-all focus:border-[#7546FF] focus:bg-[#080812]/75 focus:shadow-[0_0_0_3px_rgba(117,70,255,0.22)] focus:outline-none sm:h-12 sm:text-sm"
           />
         </div>
 

@@ -7,6 +7,7 @@ import {
   hasRedBlackWhitePalette,
 } from '@/components/events/EventAboutContent'
 import { Badge } from '@/components/ui/badge'
+import { TiltCard } from '@/components/common/PremiumMotion'
 import { useFestic } from '@/hooks/useFestic'
 import type { FesticEvent } from '@/types'
 import { cn } from '@/utils/cn'
@@ -25,12 +26,19 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.06, 0.3) }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101020]/90 glass-panel-hover"
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.48, delay: Math.min(index * 0.08, 0.28), ease: [0.22, 1, 0.36, 1] }}
+      className="h-full"
     >
+      <TiltCard maxTilt={5} className="h-full rounded-2xl">
+      <div className="glass-card glass-panel-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
+      {/* Specular diagonal hover glint */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-transparent via-white/[0.045] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0B0B18]">
         <Link to={`/events/${event.slug}`} className="block h-full w-full">
           <img
@@ -158,12 +166,14 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
           <Link
             to={`/events/${event.slug}`}
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl bg-white/[0.07] px-4 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-[#7546FF] hover:to-[#FF4FA3] sm:h-9"
+            className="btn-sheen inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl bg-white/[0.08] px-4 text-xs font-semibold text-white transition-all hover:bg-gradient-to-r hover:from-[#7546FF] hover:to-[#FF4FA3] sm:h-9"
           >
             View Details
           </Link>
         </div>
       </div>
+      </div>
+      </TiltCard>
     </motion.article>
   )
 }

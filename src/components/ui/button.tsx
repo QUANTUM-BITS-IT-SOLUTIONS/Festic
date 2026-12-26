@@ -4,21 +4,21 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/utils/cn'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7546FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080812] disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7546FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080812] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'bg-gradient-to-r from-[#7546FF] to-[#FF4FA3] text-white shadow-[0_10px_30px_-8px_rgba(117,70,255,0.65)] hover:brightness-110 active:scale-[0.99]',
+          'btn-sheen bg-gradient-to-r from-[#7546FF] via-[#9D4BFF] to-[#FF4FA3] text-white shadow-[0_12px_34px_-10px_rgba(117,70,255,0.72),inset_0_1px_0_rgba(255,255,255,0.24)] hover:shadow-[0_16px_40px_-10px_rgba(255,79,163,0.55),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-110',
         purple:
-          'bg-[#7546FF] text-white shadow-[0_8px_24px_-6px_rgba(117,70,255,0.6)] hover:bg-[#8459FF]',
+          'btn-sheen bg-[#7546FF] text-white shadow-[0_10px_28px_-8px_rgba(117,70,255,0.65),inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-[#8459FF]',
         outline:
-          'border border-white/15 bg-white/[0.03] text-white hover:border-[#7546FF]/60 hover:bg-white/[0.07]',
-        ghost: 'text-[#A5A3B5] hover:bg-white/[0.06] hover:text-white',
+          'glass-pill text-white hover:border-[#9A78FF]/55 hover:bg-white/[0.1] hover:shadow-[0_10px_28px_-14px_rgba(117,70,255,0.6)]',
+        ghost: 'text-[#B2AFC4] hover:bg-white/[0.08] hover:text-white',
         secondary:
-          'bg-[#16162B] text-white border border-white/10 hover:bg-[#1E1E38]',
+          'glass-pill text-white hover:bg-white/[0.11]',
         destructive:
-          'bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25',
+          'bg-rose-500/15 text-rose-300 border border-rose-500/30 backdrop-blur-md hover:bg-rose-500/25',
       },
       size: {
         default: 'h-11 px-5 py-2.5',

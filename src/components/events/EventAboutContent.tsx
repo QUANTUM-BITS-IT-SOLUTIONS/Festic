@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { Shirt } from 'lucide-react'
 import type { FesticEvent } from '@/types'
 import { cn } from '@/utils/cn'
@@ -106,10 +107,19 @@ export function EventAboutContent({ event, compact = false }: EventAboutContentP
           {event.aboutFeatures.map((item, idx) => {
             const accent = FEATURE_ACCENTS[idx % FEATURE_ACCENTS.length]
             return (
-              <div
+              <motion.div
                 key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -3 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.35,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={cn(
-                  'group flex flex-col justify-between rounded-2xl border bg-gradient-to-br to-[#090913]/90 transition-transform duration-200 hover:-translate-y-0.5',
+                  'group flex flex-col justify-between rounded-2xl border bg-gradient-to-br to-[#0B0B1B]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl transition-colors duration-300',
                   compact ? 'p-3' : 'p-3.5 sm:p-4',
                   accent.card,
                 )}
@@ -135,7 +145,7 @@ export function EventAboutContent({ event, compact = false }: EventAboutContentP
                     {item.note}
                   </p>
                 )}
-              </div>
+              </motion.div>
             )
           })}
         </div>

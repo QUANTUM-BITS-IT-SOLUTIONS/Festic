@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -31,6 +32,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EnquiryForm } from '@/components/events/EnquiryForm'
 import { EventAboutContent } from '@/components/events/EventAboutContent'
+import { SpotlightCard, TiltCard } from '@/components/common/PremiumMotion'
 import { EVENTS } from '@/data/events'
 import { useFestic } from '@/hooks/useFestic'
 import { cn } from '@/utils/cn'
@@ -118,22 +120,30 @@ export function EventDetailsPage() {
           <div className="grid gap-6 lg:grid-cols-[360px_1fr] lg:gap-8">
             {/* Poster + Switcher */}
             <div className="mx-auto w-full max-w-[300px] space-y-3 sm:max-w-[360px]">
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(true)}
-                aria-label="Open poster fullscreen"
-                className="group relative block w-full overflow-hidden rounded-3xl border border-white/15 bg-[#0B0B16] shadow-2xl transition-colors hover:border-[#7546FF]/60"
-              >
-                <img
-                  src={activePoster}
-                  alt={event.name}
-                  className="max-h-[480px] w-full object-contain"
-                />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080812]/80 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                  <Maximize2 className="h-3 w-3 text-[#FF4FA3]" />
-                  Zoom
-                </span>
-              </button>
+              <TiltCard maxTilt={7} className="rounded-3xl">
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Open poster fullscreen"
+                  className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-3xl border border-white/15 bg-[#0D0B1D] shadow-2xl transition-colors hover:border-[#7546FF]/60"
+                >
+                  <img
+                    src={activePoster}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
+                  />
+                  <img
+                    src={activePoster}
+                    alt={event.name}
+                    className="relative z-10 h-full w-full object-contain p-2 drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
+                  />
+                  <span className="glass-pill absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium text-white opacity-90 transition-opacity group-hover:opacity-100">
+                    <Maximize2 className="h-3 w-3 text-[#FF4FA3]" />
+                    Zoom
+                  </span>
+                </button>
+              </TiltCard>
               {posterList.length > 1 && (
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -195,7 +205,7 @@ export function EventDetailsPage() {
 
                 {/* Meta Grid */}
                 <div className="grid grid-cols-2 gap-2.5 pt-1 sm:gap-3 sm:pt-2 lg:grid-cols-3">
-                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5">
+                  <div className="glass-panel rounded-2xl p-3 sm:p-3.5">
                     <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
                       <Calendar className="h-4 w-4 shrink-0 text-[#7546FF]" />
                       <span>Date</span>
@@ -204,14 +214,14 @@ export function EventDetailsPage() {
                       {event.displayDate}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5">
+                  <div className="glass-panel rounded-2xl p-3 sm:p-3.5">
                     <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
                       <Clock className="h-4 w-4 shrink-0 text-[#FF4FA3]" />
                       <span>Time</span>
                     </div>
                     <p className="mt-1 text-sm font-semibold text-white sm:text-base">{event.time}</p>
                   </div>
-                  <div className="col-span-2 rounded-2xl border border-white/10 bg-[#101020]/85 p-3 sm:p-3.5 lg:col-span-1">
+                  <div className="glass-panel col-span-2 rounded-2xl p-3 sm:p-3.5 lg:col-span-1">
                     <div className="flex items-center gap-1.5 text-xs text-[#A5A3B5] sm:gap-2">
                       <MapPin className="h-4 w-4 shrink-0 text-[#7546FF]" />
                       <span>Venue</span>
@@ -293,12 +303,17 @@ export function EventDetailsPage() {
         </div>
       </section>
 
-      {/* Main Content + Sticky Booking Sidebar */}
-      <section className="container pt-6 sm:pt-10">
+      {/* Main Content + Sticky Booking Sidebar overlapping hero edge */}
+      <section className="container relative z-20 -mt-5 pt-4 sm:-mt-8 sm:pt-6">
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
           <div className="min-w-0">
             {isCompleted && (
-              <div className="mb-6 flex items-start gap-3.5 rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/15 via-[#101020] to-[#0D1A18] p-5 shadow-xl sm:mb-8 sm:p-6">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-6 flex items-start gap-3.5 rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/18 via-[#101020]/65 to-[#0D1A18]/65 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_-20px_rgba(16,185,129,0.28)] backdrop-blur-2xl sm:mb-8 sm:p-6"
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/15">
                   <CheckCircle2 className="h-5 w-5 text-emerald-300" />
                 </div>
@@ -313,7 +328,7 @@ export function EventDetailsPage() {
                     Thank you to everyone who joined us on {event.displayDate} at {event.venue}. Enquiries and reservations for this event are now closed.
                   </p>
                 </div>
-              </div>
+              </motion.div>
             )}
             {showEnquiryForm && <EnquiryForm />}
             <Tabs defaultValue="overview">
@@ -330,7 +345,7 @@ export function EventDetailsPage() {
               </TabsList>
 
               <TabsContent value="overview" className="space-y-5 sm:space-y-6">
-                <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D0D1B] shadow-2xl">
+                <SpotlightCard className="glass-card rounded-3xl">
                   {/* Ambient Header Glow */}
                   <div
                     aria-hidden="true"
@@ -438,7 +453,7 @@ export function EventDetailsPage() {
                       </div>
                     )}
                   </div>
-                </div>
+                </SpotlightCard>
 
                 {event.entryPolicy && !isCompleted && (
                   <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-gradient-to-r from-[#7546FF]/15 via-[#101020] to-[#FF4FA3]/10 p-4 sm:p-5">
@@ -456,7 +471,7 @@ export function EventDetailsPage() {
                   </div>
                 )}
 
-                <div className="space-y-4 rounded-3xl border border-white/10 bg-[#101020]/80 p-5 sm:p-6">
+                <div className="glass-card space-y-4 rounded-3xl p-5 sm:p-6">
                   <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                     Event Highlights
                   </h3>
@@ -636,7 +651,8 @@ export function EventDetailsPage() {
 
           {/* Right Sticky Pass & Enquiry Box */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="space-y-5 rounded-3xl border border-white/15 bg-[#101020] p-6 shadow-2xl">
+            <div className={cn('glass-card rounded-3xl', showEnquiryForm && 'border-beam')}>
+            <SpotlightCard className="rounded-3xl p-6" contentClassName="space-y-5">
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#A5A3B5]">
                   Pass Option
@@ -734,13 +750,14 @@ export function EventDetailsPage() {
                   )}
                 </>
               )}
+            </SpotlightCard>
             </div>
           </aside>
         </div>
       </section>
 
       {/* Sticky Mobile Action Bar */}
-      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-white/10 bg-[#0B0B18]/95 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-white/12 bg-[#0B0B18]/72 px-4 py-2.5 backdrop-blur-2xl backdrop-saturate-150 lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-[11px] font-medium text-[#A5A3B5]">
