@@ -20,6 +20,7 @@ interface EventCardProps {
 export function EventCard({ event, index = 0 }: EventCardProps) {
   const { isEventSaved, toggleSaveEvent } = useFestic()
   const saved = isEventSaved(event.id)
+  const isCompleted = event.status === 'completed'
   const shortDate = formatShortDate(event.date)
 
   return (
@@ -47,7 +48,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
         <div className="absolute left-3 right-3 top-3 flex items-start justify-between gap-2">
           <Badge variant="confirmed" className="backdrop-blur-md">
             <CheckCircle2 className="h-3 w-3" />
-            Confirmed Event
+            {isCompleted ? 'Completed' : 'Confirmed Event'}
           </Badge>
 
           <button
@@ -113,10 +114,17 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <span className="truncate">{event.venue}</span>
         </div>
 
-        {event.onlineScannerOnly && (
+        {event.onlineScannerOnly && !isCompleted && (
           <div className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#7546FF]/35 bg-[#7546FF]/12 px-2.5 py-1 text-[11px] font-medium text-[#DFD2FF]">
             <QrCode className="h-3 w-3 shrink-0 text-[#FF4FA3]" />
             <span>Online Scanner Entry Only</span>
+          </div>
+        )}
+
+        {isCompleted && (
+          <div className="mt-2.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-medium text-emerald-200">
+            <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-300" />
+            <span>Completed Successfully</span>
           </div>
         )}
 
@@ -132,12 +140,19 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3.5">
           <div className="min-w-0 space-y-0.5">
             <p className="text-[11px] uppercase tracking-wider text-[#A5A3B5]">
-              Tickets
+              {isCompleted ? 'Status' : 'Tickets'}
             </p>
-            <p className="truncate font-display text-sm font-bold leading-tight text-white">
-              {event.ticketPrice !== null
-                ? formatINR(event.ticketPrice)
-                : event.priceSummaryLabel}
+            <p
+              className={cn(
+                'truncate font-display text-sm font-bold leading-tight',
+                isCompleted ? 'text-emerald-300' : 'text-white',
+              )}
+            >
+              {isCompleted
+                ? 'Completed'
+                : event.ticketPrice !== null
+                  ? formatINR(event.ticketPrice)
+                  : event.priceSummaryLabel}
             </p>
           </div>
 

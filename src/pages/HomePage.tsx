@@ -58,13 +58,20 @@ export function HomePage() {
   const [activeTab, setActiveTab] =
     useState<(typeof UPCOMING_TABS)[number]>('All Events')
 
-  const featuredWorks = useMemo(() => EVENTS.filter((e) => e.featured), [])
+  const featuredWorks = useMemo(
+    () =>
+      [...EVENTS]
+        .filter((e) => e.featured)
+        .sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed')),
+    [],
+  )
   const [heroEventIdx, setHeroEventIdx] = useState(0)
   const heroEvent = featuredWorks[heroEventIdx] ?? EVENTS[0]
 
   const upcomingEvents = useMemo(() => {
-    if (activeTab === 'All Events') return EVENTS
-    return EVENTS.filter((e) => e.category === activeTab)
+    const active = EVENTS.filter((e) => e.status !== 'completed')
+    if (activeTab === 'All Events') return active
+    return active.filter((e) => e.category === activeTab)
   }, [activeTab])
 
   const alwarEvents = useMemo(
@@ -235,7 +242,7 @@ export function HomePage() {
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Badge variant="confirmed" className="text-[10px]">
                               <CheckCircle2 className="h-3 w-3" />
-                              Confirmed
+                              {heroEvent.status === 'completed' ? 'Completed' : 'Confirmed'}
                             </Badge>
                             <Badge variant="default" className="text-[10px]">
                               {heroEvent.category}
@@ -283,7 +290,12 @@ export function HomePage() {
                             </div>
                           )}
 
-                          {heroEvent.onlineScannerOnly ? (
+                          {heroEvent.status === 'completed' ? (
+                            <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200">
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                              <span>Completed successfully</span>
+                            </div>
+                          ) : heroEvent.onlineScannerOnly ? (
                             <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#FF4FA3]/35 bg-[#FF4FA3]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#FFE0EF]">
                               <QrCode className="h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
                               <span>Entry valid only with online scanner</span>
@@ -310,7 +322,7 @@ export function HomePage() {
                                 <ArrowRight className="h-3.5 w-3.5" />
                               </Link>
                             </Button>
-                            {heroEvent.date === '2026-12-25' && (
+                            {heroEvent.enquiryEnabled && heroEvent.status !== 'completed' && (
                               <Button size="sm" variant="outline" asChild>
                                 <Link to={`/events/${heroEvent.slug}#enquiry-form`}>
                                   <MessageSquareText className="h-3.5 w-3.5 text-[#FF4FA3]" />
@@ -318,7 +330,7 @@ export function HomePage() {
                                 </Link>
                               </Button>
                             )}
-                            {heroEvent.contactNumbers?.[0] && (
+                            {heroEvent.status !== 'completed' && heroEvent.contactNumbers?.[0] && (
                               <Button size="sm" variant="outline" asChild>
                                 <a href={`tel:${heroEvent.contactNumbers[0]}`}>
                                   <Phone className="h-3.5 w-3.5 text-[#FF4FA3]" />
@@ -363,9 +375,11 @@ export function HomePage() {
                                   </p>
                                   <p className="truncate text-[10px] text-[#A5A3B5]">
                                     {item.displayDate.replace(/^[^,]+,\s*/, '')} •{' '}
-                                    {item.onlineScannerOnly
-                                      ? 'Online Scanner'
-                                      : item.city}
+                                    {item.status === 'completed'
+                                      ? 'Completed'
+                                      : item.onlineScannerOnly
+                                        ? 'Online Scanner'
+                                        : item.city}
                                   </p>
                                 </div>
                               </button>
@@ -445,9 +459,11 @@ export function HomePage() {
                               {work.galleryImages.length} Official Posters Included
                             </p>
                             <p className="mt-0.5 leading-snug text-[#A5A3B5]">
-                              {work.offlineCounters?.length
-                                ? 'View all posters, pass info & offline counters.'
-                                : 'View all posters, guest-list rules & enquiry form.'}
+                              {work.status === 'completed'
+                                ? 'Event completed successfully — view posters & recap.'
+                                : work.offlineCounters?.length
+                                  ? 'View all posters, pass info, counters & enquiry form.'
+                                  : 'View all posters, guest-list rules & details.'}
                             </p>
                           </div>
                           <ArrowRight className="h-4 w-4 shrink-0 text-[#A5A3B5] transition-transform group-hover/posters:translate-x-0.5 group-hover/posters:text-white" />
@@ -459,10 +475,10 @@ export function HomePage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="confirmed">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          Confirmed Event
+                          {work.status === 'completed' ? 'Completed Successfully' : 'Confirmed Event'}
                         </Badge>
                         <Badge variant="pink">{work.category}</Badge>
-                        {work.onlineScannerOnly && (
+                        {work.onlineScannerOnly && work.status !== 'completed' && (
                           <Badge variant="default">
                             <QrCode className="h-3.5 w-3.5" />
                             Online Scanner Only
@@ -531,19 +547,33 @@ export function HomePage() {
                         )}
                       </div>
 
-                      {/* Online Scanner Policy Banner */}
-                      {work.entryPolicy && (
-                        <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-[#7546FF]/12 p-4">
-                          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF4FA3]" />
+                      {/* Completed / Entry Policy Banner */}
+                      {work.status === 'completed' ? (
+                        <div className="flex items-start gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/12 p-4">
+                          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
                           <div className="space-y-0.5">
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#EFE8FF]">
-                              Entry Valid Only With Online Scanner
+                            <p className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+                              Event Completed Successfully
                             </p>
-                            <p className="text-xs leading-relaxed text-[#D7D2E6]">
-                              {work.entryPolicy}
+                            <p className="text-xs leading-relaxed text-emerald-100/85">
+                              Thank you to everyone who joined us on {work.displayDate} at {work.venue}. Enquiries and reservations are now closed.
                             </p>
                           </div>
                         </div>
+                      ) : (
+                        work.entryPolicy && (
+                          <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-[#7546FF]/12 p-4">
+                            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF4FA3]" />
+                            <div className="space-y-0.5">
+                              <p className="text-xs font-bold uppercase tracking-wider text-[#EFE8FF]">
+                                Entry Valid Only With Online Scanner
+                              </p>
+                              <p className="text-xs leading-relaxed text-[#D7D2E6]">
+                                {work.entryPolicy}
+                              </p>
+                            </div>
+                          </div>
+                        )
                       )}
 
                       {/* Highlights */}
@@ -588,7 +618,7 @@ export function HomePage() {
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         </Button>
-                        {work.date === '2026-12-25' && (
+                        {work.enquiryEnabled && work.status !== 'completed' && (
                           <Button
                             size="lg"
                             variant="outline"
@@ -601,7 +631,7 @@ export function HomePage() {
                             </Link>
                           </Button>
                         )}
-                        {work.contactNumbers?.[0] && (
+                        {work.status !== 'completed' && work.contactNumbers?.[0] && (
                           <Button
                             size="lg"
                             variant="outline"

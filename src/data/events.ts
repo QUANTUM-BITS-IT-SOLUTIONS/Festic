@@ -36,7 +36,9 @@ export const EVENTS: FesticEvent[] = [
     citySlug: 'alwar',
     state: 'Rajasthan',
     ticketPrice: null,
-    priceSummaryLabel: 'Guest List & Scanner Entry',
+    priceSummaryLabel: 'Completed Successfully',
+    status: 'completed',
+    enquiryEnabled: false,
     ticketCategories: [
       {
         id: 'tier-flamingoo-entry',
@@ -131,6 +133,8 @@ export const EVENTS: FesticEvent[] = [
     state: 'Rajasthan',
     ticketPrice: null,
     priceSummaryLabel: 'Pass Enquiry / Counters',
+    status: 'upcoming',
+    enquiryEnabled: true,
     ticketCategories: [
       {
         id: 'tier-filmy-entry',

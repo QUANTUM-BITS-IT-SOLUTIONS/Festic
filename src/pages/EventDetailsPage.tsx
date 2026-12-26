@@ -79,6 +79,8 @@ export function EventDetailsPage() {
     event.ticketCategories[0]
 
   const saved = isEventSaved(event.id)
+  const isCompleted = event.status === 'completed'
+  const showEnquiryForm = Boolean(event.enquiryEnabled && !isCompleted)
 
   const handleCopyLink = async () => {
     try {
@@ -170,10 +172,10 @@ export function EventDetailsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="confirmed">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    Confirmed Event
+                    {isCompleted ? 'Completed Successfully' : 'Confirmed Event'}
                   </Badge>
                   <Badge variant="default">{event.category}</Badge>
-                  {event.onlineScannerOnly && (
+                  {event.onlineScannerOnly && !isCompleted && (
                     <Badge variant="pink">
                       <QrCode className="h-3.5 w-3.5" />
                       Online Scanner Only
@@ -221,7 +223,7 @@ export function EventDetailsPage() {
 
               {/* Action Buttons */}
               <div className="grid grid-cols-2 gap-2.5 pt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                {event.date === '2026-12-25' && (
+                {showEnquiryForm && (
                   <Button
                     size="lg"
                     className="col-span-2 w-full sm:w-auto"
@@ -233,10 +235,10 @@ export function EventDetailsPage() {
                     </a>
                   </Button>
                 )}
-                {event.contactNumbers?.[0] && (
+                {!isCompleted && event.contactNumbers?.[0] && (
                   <Button
                     size="lg"
-                    variant={event.date === '2026-12-25' ? 'outline' : 'default'}
+                    variant={showEnquiryForm ? 'outline' : 'default'}
                     className="col-span-2 w-full sm:w-auto"
                     asChild
                   >
@@ -245,6 +247,17 @@ export function EventDetailsPage() {
                       {event.onlineScannerOnly ? 'Call for Reservations' : 'Call for Passes'} (
                       {event.contactNumbers[0]})
                     </a>
+                  </Button>
+                )}
+                {isCompleted && (
+                  <Button
+                    size="lg"
+                    className="col-span-2 w-full sm:w-auto"
+                    asChild
+                  >
+                    <Link to="/events">
+                      Explore Upcoming Events
+                    </Link>
                   </Button>
                 )}
                 <Button
@@ -284,7 +297,25 @@ export function EventDetailsPage() {
       <section className="container pt-6 sm:pt-10">
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
           <div className="min-w-0">
-            {event.date === '2026-12-25' && <EnquiryForm />}
+            {isCompleted && (
+              <div className="mb-6 flex items-start gap-3.5 rounded-3xl border border-emerald-400/35 bg-gradient-to-br from-emerald-500/15 via-[#101020] to-[#0D1A18] p-5 shadow-xl sm:mb-8 sm:p-6">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/15">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-300" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                    Event Concluded
+                  </p>
+                  <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                    Completed Successfully
+                  </h2>
+                  <p className="text-xs leading-relaxed text-[#D5E6DF] sm:text-sm">
+                    Thank you to everyone who joined us on {event.displayDate} at {event.venue}. Enquiries and reservations for this event are now closed.
+                  </p>
+                </div>
+              </div>
+            )}
+            {showEnquiryForm && <EnquiryForm />}
             <Tabs defaultValue="overview">
               <TabsList className="w-full justify-start overflow-x-auto no-scrollbar">
                 <TabsTrigger value="overview" className="px-3 text-xs sm:px-4 sm:text-sm">
@@ -409,7 +440,7 @@ export function EventDetailsPage() {
                   </div>
                 </div>
 
-                {event.entryPolicy && (
+                {event.entryPolicy && !isCompleted && (
                   <div className="flex items-start gap-3 rounded-2xl border border-[#7546FF]/40 bg-gradient-to-r from-[#7546FF]/15 via-[#101020] to-[#FF4FA3]/10 p-4 sm:p-5">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080812]/80">
                       <ShieldCheck className="h-5 w-5 text-[#FF4FA3]" />
@@ -638,37 +669,70 @@ export function EventDetailsPage() {
                 ))}
               </div>
 
-              {event.contactNumbers?.[0] && (
-                <Button size="lg" className="w-full" asChild>
-                  <a href={`tel:${event.contactNumbers[0]}`}>
-                    <Phone className="h-4 w-4" />
-                    Call Organiser Desk
-                  </a>
-                </Button>
-              )}
+              {isCompleted ? (
+                <div className="space-y-4">
+                  <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-xs text-emerald-100">
+                    <div className="flex items-center gap-2 font-semibold text-emerald-200">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
+                      Completed Successfully
+                    </div>
+                    <p className="mt-1.5 leading-relaxed text-emerald-100/85">
+                      This event wrapped up on {event.displayDate}. Bookings and enquiries are closed.
+                    </p>
+                  </div>
+                  <Button size="lg" className="w-full" asChild>
+                    <Link to="/events">View Upcoming Events</Link>
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  {showEnquiryForm && (
+                    <Button size="lg" className="w-full" asChild>
+                      <a href="#enquiry-form">
+                        <MessageSquareText className="h-4 w-4" />
+                        Send Enquiry
+                      </a>
+                    </Button>
+                  )}
 
-              {event.contactNumbers && (
-                <div className="space-y-2 rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
-                  <p className="font-semibold text-white">
-                    {event.onlineScannerOnly
-                      ? 'Reservations & Entry Policy'
-                      : 'Direct Booking Enquiries'}
-                  </p>
-                  <p className="leading-relaxed">
-                    Call {event.contactNumbers.join(' / ')}
-                    {event.offlineCounters && event.offlineCounters.length > 0
-                      ? ` or visit ${event.offlineCounters
-                          .map((c) => `${c.name} (${c.location.split(',')[0]})`)
-                          .join(' & ')}.`
-                      : '.'}
-                  </p>
-                  {event.entryPolicy && (
-                    <div className="flex items-start gap-2 rounded-lg border border-[#FF4FA3]/25 bg-[#FF4FA3]/10 px-2.5 py-2 text-[11px] leading-relaxed text-[#FFE3F0]">
-                      <QrCode className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
-                      <span>Entry is valid only with an online scanner.</span>
+                  {event.contactNumbers?.[0] && (
+                    <Button
+                      size="lg"
+                      variant={showEnquiryForm ? 'outline' : 'default'}
+                      className="w-full"
+                      asChild
+                    >
+                      <a href={`tel:${event.contactNumbers[0]}`}>
+                        <Phone className="h-4 w-4" />
+                        Call Organiser Desk
+                      </a>
+                    </Button>
+                  )}
+
+                  {event.contactNumbers && (
+                    <div className="space-y-2 rounded-xl border border-white/10 bg-[#080812]/75 p-3.5 text-xs text-[#C9C6D8]">
+                      <p className="font-semibold text-white">
+                        {event.onlineScannerOnly
+                          ? 'Reservations & Entry Policy'
+                          : 'Direct Booking Enquiries'}
+                      </p>
+                      <p className="leading-relaxed">
+                        Call {event.contactNumbers.join(' / ')}
+                        {event.offlineCounters && event.offlineCounters.length > 0
+                          ? ` or visit ${event.offlineCounters
+                              .map((c) => `${c.name} (${c.location.split(',')[0]})`)
+                              .join(' & ')}.`
+                          : '.'}
+                      </p>
+                      {event.entryPolicy && (
+                        <div className="flex items-start gap-2 rounded-lg border border-[#FF4FA3]/25 bg-[#FF4FA3]/10 px-2.5 py-2 text-[11px] leading-relaxed text-[#FFE3F0]">
+                          <QrCode className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4FA3]" />
+                          <span>Entry is valid only with an online scanner.</span>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
+                </>
               )}
             </div>
           </aside>
@@ -688,12 +752,19 @@ export function EventDetailsPage() {
                 : activeTier.priceLabel || 'Pass Enquiry'}
             </p>
           </div>
-          {event.date === '2026-12-25' ? (
+          {showEnquiryForm ? (
             <Button size="sm" className="h-10 shrink-0 px-4" asChild>
               <a href="#enquiry-form">
                 <MessageSquareText className="h-4 w-4" />
                 Enquire Now
               </a>
+            </Button>
+          ) : isCompleted ? (
+            <Button size="sm" variant="outline" className="h-10 shrink-0 border-emerald-400/35 bg-emerald-500/10 px-4 text-emerald-200" asChild>
+              <Link to="/events">
+                <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                Completed
+              </Link>
             </Button>
           ) : event.contactNumbers?.[0] ? (
             <Button size="sm" className="h-10 shrink-0 px-4" asChild>

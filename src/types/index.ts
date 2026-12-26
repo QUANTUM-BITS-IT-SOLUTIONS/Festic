@@ -68,6 +68,8 @@ export interface FesticEvent {
   offlineCounters?: OfflineCounter[]
   contactNumbers?: string[]
   featured?: boolean
+  status?: 'upcoming' | 'completed'
+  enquiryEnabled?: boolean
   tags: string[]
 }
 

@@ -202,7 +202,9 @@ export function BookingPage() {
                   Select Pass Option
                 </h1>
               </div>
-              <Badge variant="confirmed">Confirmed Event</Badge>
+              <Badge variant="confirmed">
+                {event.status === 'completed' ? 'Completed' : 'Confirmed Event'}
+              </Badge>
             </div>
 
             <div className="space-y-3">
